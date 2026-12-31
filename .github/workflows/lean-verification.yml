@@ -1,132 +1,63 @@
-# Manual-only independent verification of the frozen release commit.
-"name": "Lean verification"
-"run-name": "Cold verification of ${{ inputs.expected_commit }}"
-"on":
-  "workflow_dispatch":
-    "inputs":
-      "expected_commit":
-        "description": "Exact 40-character SHA of the selected frozen release commit"
-        "required": true
-        "type": "string"
-      "runner_label":
-        "description": "Approved dedicated Linux x86-64 runner label (large-memory)"
-        "required": true
-        "type": "string"
-"permissions":
-  "contents": "read"
-"concurrency":
-  "group": "she-cold-verification"
-  "cancel-in-progress": false
-"jobs":
-  "cold-verify":
-    "name": "Full cold-source verification"
-    "runs-on": "${{ inputs.runner_label }}"
-    "timeout-minutes": 1200
-    "defaults":
-      "run":
-        "shell": "bash"
-    "env":
-      "EXPECTED_COMMIT": "${{ inputs.expected_commit }}"
-      "LEAN_JOBS": "32"
-      "EXPECTED_SOURCE_LOCK": "1388ef68804bdc1a3fd84d2e4770c26603f00e007336944049af145bde297b73"
-      "EXPECTED_ORIGIN": "018e57cc784c471c29e8b07936ead99458107ad9"
-    "steps":
-      - "name": "Require explicit frozen release commit"
-        "run": |-
-          set -euo pipefail
-          [[ "$GITHUB_REF" == "refs/heads/main" ]]
-          [[ "$EXPECTED_COMMIT" =~ ^[0-9a-f]{40}$ ]]
-          [[ "$EXPECTED_COMMIT" == "$GITHUB_SHA" ]]
-          [[ "$(uname -s)" == Linux && "$(uname -m)" == x86_64 ]]
-          test ! -e "$RUN_BASE"
-          mkdir -p "$RUN_BASE/receipts"
-          printf 'RUN_BASE=%s\n' "$RUN_BASE" >> "$GITHUB_ENV"
-          python3 - <<'PY'
-          import sys, json, os, pathlib, shutil
-          assert sys.version_info >= (3, 11)
-          p = pathlib.Path(os.environ["RUN_BASE"])
-          assert shutil.disk_usage(p).free >= 100 * 2**30, "At least 100 GiB of available disk is required."
-          keys = ("GITHUB_SHA", "GITHUB_REF", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT", "GITHUB_REPOSITORY", "ACTUAL_RUNNER_KIND")
-          (p / "receipts" / "actions-run.json").write_text(json.dumps({k: os.environ[k] for k in keys}, indent=2) + "\n")
-          PY
-        "env":
-          "ACTUAL_RUNNER_KIND": "${{ runner.environment }}"
-          "RUN_BASE": "${{ runner.temp }}/she-cold-${{ github.run_id }}-${{ github.run_attempt }}"
-      - "name": "Check out only the immutable commit"
-        "uses": "actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683"
-        "with":
-          "ref": "${{ github.sha }}"
-          "fetch-depth": 1
-          "persist-credentials": false
-          "clean": true
-      - "name": "Verify source lock and compiler prerequisites"
-        "run": |-
-          set -euo pipefail
-          test "$(git rev-parse HEAD)" = "$EXPECTED_COMMIT"
-          test -z "$(git status --porcelain)"
-          python3 proof/verification/run-cold.py proof "$RUN_BASE/source-only" --source-only
-          python3 - <<'PY'
-          import ctypes, sys
-          ctypes.CDLL("libseccomp.so.2")
-          assert sys.version_info >= (3, 11)
-          PY
-          df -h "$RUN_BASE"
-          cat /proc/sys/vm/max_map_count
-          free -h
-          nproc
-      - "name": "Obtain and verify stock Lean 4.37.0"
-        "run": |-
-          set -euo pipefail
-          curl --fail --location --retry 3 --connect-timeout 30 --output "$RUN_BASE/lean.tar.zst" https://github.com/leanprover/lean4/releases/download/v4.37.0/lean-4.37.0-linux.tar.zst
-          tar --zstd -xf "$RUN_BASE/lean.tar.zst" -C "$RUN_BASE"
-          lean="$RUN_BASE/lean-4.37.0-linux/bin/lean"
-          lake="$RUN_BASE/lean-4.37.0-linux/bin/lake"
-          printf '%s  %s\n' 'd42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490' "$lean" | sha256sum -c -
-          printf '%s  %s\n' '2242a9c340f63af2aab8b8475030e2fcffaa3f24a46ce6851747a797e9e6b429' "$lake" | sha256sum -c -
-          "$lean" --version
-          printf 'LEAN_BIN=%s\n' "$lean" >> "$GITHUB_ENV"
-      - "name": "Compile all dependencies and proof modules from source"
-        "run": |-
-          set -euo pipefail
-          bash proof/verification/run-cold.sh "$GITHUB_WORKSPACE/proof" "$RUN_BASE/receipts" 2>&1 | tee "$RUN_BASE/receipts/actions-build.log"
-      - "name": "Verify the complete PASS receipt and exact theorem identities"
-        "run": |-
-          set -euo pipefail
-          test "$(git rev-parse HEAD)" = "$EXPECTED_COMMIT"
-          test -z "$(git status --porcelain)"
-          python3 - <<'PY'
-          import json, os, pathlib, hashlib
-          root = pathlib.Path(os.environ["GITHUB_WORKSPACE"]) / "proof"
-          base = pathlib.Path(os.environ["RUN_BASE"]) / "receipts"
-          p = base / "result.json"
-          r = json.loads(p.read_text())
-          expected = json.loads((root / "verification" / "expected-axioms.json").read_text())
-          assert r["status"] == "PASS"
-          assert r["origin_frozen_commit"] == os.environ["EXPECTED_ORIGIN"]
-          assert r["source_lock_SHA256"] == os.environ["EXPECTED_SOURCE_LOCK"]
-          assert r["leanSHA256"] == "d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490"
-          assert r["proof_modules"] == 17462
-          assert len(expected) == 27 and r["axiom_results"] == expected
-          assert r["audited_unique_declarations"] == 568724
-          assert r["kernel_replay_modules"] == 12
-          assert r["rootObjectSHA256"] == "1e5182cec732c1feb29340efb0dd3844d1c6ca38a83763c673708b6ff98590a6"
-          context = json.loads((base / "actions-run.json").read_text())
-          assert context["GITHUB_SHA"] == os.environ["EXPECTED_COMMIT"]
-          digest = hashlib.sha256(p.read_bytes()).hexdigest()
-          (pathlib.Path(base) / "result.sha256").write_text(digest + "  result.json\n")
-          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
-              f.write("## Full cold verification: PASS\n\n")
-              f.write(f"Frozen Git commit: `{os.environ['EXPECTED_COMMIT']}`\n\n")
-              f.write(f"Runner environment: `{context['ACTUAL_RUNNER_KIND']}`\n\n")
-              f.write("17,462 modules; 27 exact theorem/axiom checks; 568,724 audited declarations; 12 kernel replays.\n\n")
-              f.write(f"Result SHA-256: `{digest}`\n")
-          PY
-      - "name": "Upload this run's verification receipts"
-        "if": "${{ always() && env.RUN_BASE != '' }}"
-        "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
-        "with":
-          "name": "she-cold-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}"
-          "path": "${{ env.RUN_BASE }}/receipts/"
-          "if-no-files-found": "error"
-          "retention-days": 30
-
+name: Lean verification
+run-name: Cold verification of ${{ inputs.expected_commit }}
+on:
+  workflow_dispatch:
+    inputs:
+      expected_commit:
+        description: Exact 40-character SHA of this main commit
+        required: true
+        type: string
+      approve_compute:
+        description: Authorize one fresh HPC allocation, 96 cores / 320 GiB, maximum 16 hours
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: she-cold-verification
+  cancel-in-progress: false
+jobs:
+  cold-verify:
+    name: Full cold-source verification
+    runs-on: [self-hosted, Windows, X64, she-paracloud-controller]
+    timeout-minutes: 1200
+    defaults:
+      run:
+        shell: cmd
+    env:
+      EXPECTED_COMMIT: ${{ inputs.expected_commit }}
+      APPROVE_COMPUTE: ${{ inputs.approve_compute }}
+      EVIDENCE_DIR: ${{ runner.temp }}/she-hpc-${{ github.run_id }}-${{ github.run_attempt }}
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: "false"
+    steps:
+      - name: Protect machine-local connection settings in logs
+        run: |
+          python -c "import os; [print('::add-mask::'+os.environ[k]) for k in ('SHE_HPC_SSH_HOST','SHE_HPC_SSH_USER','SHE_HPC_SSH_KEY','SHE_HPC_ROOT_REL','USERPROFILE') if os.environ.get(k)]"
+      - name: Require explicit approved frozen main commit
+        run: |
+          python -c "import os,re; e=os.environ; assert e['GITHUB_REF']=='refs/heads/main' and re.fullmatch('[0-9a-f]{40}',e['EXPECTED_COMMIT']) and e['EXPECTED_COMMIT']==e['GITHUB_SHA'] and e['APPROVE_COMPUTE']=='true'"
+      - name: Checkout immutable commit
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+          clean: true
+      - name: Verify exact checkout and run one independent cold build
+        run: |
+          python proof/verification/actions-hpc/controller.py run
+      - name: Cancel unfinished allocation on failure or cancellation
+        if: ${{ failure() || cancelled() }}
+        run: |
+          python proof/verification/actions-hpc/controller.py cancel
+      - name: Upload only sanitized verified receipts
+        if: ${{ success() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: she-cold-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.EVIDENCE_DIR }}/publish/
+          if-no-files-found: error
+          retention-days: 30

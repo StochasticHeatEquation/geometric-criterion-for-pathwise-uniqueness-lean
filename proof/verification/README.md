@@ -114,21 +114,27 @@ and object hashes, per-module logs, axiom and kernel logs, timings, and
 
 ## GitHub Actions (manual full cold verification)
 
-The workflow `../../.github/workflows/lean-verification.yml` uses the same
-source lock and portable cold rebuild. It is manual-only: no push, pull
-request, or schedule can launch this expensive build. Dispatch it on
-`main` only after the selected release commit is frozen and a suitable dedicated
-Linux x86-64 runner and the cost have been approved. Supply the exact
-40-character commit SHA and approved runner label. The workflow rejects
-a different commit, checks the clean checkout, verifies the stock compiler
-and all proof/audit receipts, and records the actual SHA in the run summary.
-It uploads only the new run's receipts, not prebuilt proof objects.
+For this release the manual workflow uses a repository-scoped Windows
+self-hosted controller and an independent Slurm compute allocation on a
+supercomputer. This is not a GitHub-hosted build. The controller verifies
+the exact checked-out commit and locked source identities, then performs
+one fresh remote build from the locked source, nine pinned dependency
+source trees and stock Lean. No previous dependency or project build
+objects are imported. See [the HPC controller instructions](actions-hpc/README.md).
 
-The GitHub-hosted job limit is six hours; a longer build requires an
-explicitly approved self-hosted runner or a separately designed and
-audited checkpoint workflow. Do not dispatch a hosted job until the
-runner capacity and time limit are judged suitable. The badge reports the
-latest manual run on `main`, not a general certificate for arbitrary
-later commits: inspect the linked run's exact commit and receipt. An unrun, failed,
-cancelled, or incomplete build is not a successful verification. No job
-has been started merely by adding this workflow.
+Dispatch on main only, after the release commit has been fixed and the
+single 96-CPU / 320-GiB compute allocation (maximum 16 hours) has been
+approved. Supply the exact 40-character commit SHA and explicit compute
+approval. The workflow is manual-only; no push, pull request or schedule
+launches an expensive build. Its deadline is 20 hours, including queueing
+and evidence transfer.
+
+The portable network-assisted Linux build described above remains a
+separate reproducibility entry point. The Actions run uses the previously
+validated offline driver, with its identity checked and a new work and
+receipt directory; this preserves the same source lock and exact audit
+requirements. The badge reports the latest manual run for main, not a
+general certificate for arbitrary later commits. Inspect the exact run
+commit, Slurm completion and fresh receipt. Only sanitized verification
+receipts are uploaded, not prebuilt objects. A missing, failed, cancelled
+or incomplete run is not a successful verification.
