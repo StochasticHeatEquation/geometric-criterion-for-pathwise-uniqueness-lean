@@ -1,0 +1,6 @@
+# Foundation sources
+
+* SheTheorem/ is a selected closure of LocalIntegral, ConvolutionEnergy, PredictableRead and StrongExistence.LawTransfer from mdramdani898-lab/she-pathwise-uniqueness-lean at ae4f831b2135af23f32fa37b850ce843a59cafef (Apache 2.0, LICENSE-SheTheorem). Lean 4.36 to 4.37 changes are marked in GridMartingale, ContinuousIntegral, WalshMaximal and NoiseContinuity. They make time indices implicit and extract an explicit seminorm bound.
+* The upstream adaptation notices in HeatKernel, ConvolutionEnergy, IntegralLocality, StoppedField, StoppingConsistency and WalshMaximal refer to zhenyao-sun/SBM-Nonuniqueness-Lean at 6ba7a902bfa220028bbb2840abdd04bd0e100e81 (Lean 4.24, MIT, copyright 2026 Zhenyao_Sun, LICENSE-SBM). SBM.Statement and SBM.Nonuniqueness use a mild field and tent start. Neither gives a general finite-measure solution here.
+* The original path proofs use the finite-measure representation idea of DensityBranching.Statement.represented_law_unique at mdramdani898-lab/density-dependent-branching-lean 13e52efb94f205f2380f02ea726bd89e590e5d9c (Lean 4.37). No root LICENSE found there. No private project files are redistributed. The continuous paths and bounded continuous initial density in that project cannot be imposed here.
+

@@ -1,0 +1,17 @@
+{
+ "stock": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+ "leanSHA": "d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490",
+ "nativeSetup": "04f6f764a0ebf268a96412c612a0897ac30bc542fb438d2e7654003539dcd8a0",
+ "control": "04f6f764a0ebf268a96412c612a0897ac30bc542fb438d2e7654003539dcd8a0",
+ "target": "4291ec2d4d5cbc7a34b09991dde3339e4c46e04348fbc65f7a11655f60eb77e3",
+ "check": "951896879c3b1eddf344903dd8d7c36b56aa9774efefe72854fcab22de720fe9",
+ "loadedPolicyModules": 6114,
+ "additionalChildRestriction": "Linux x86-64 only. Disable small fixed non-replacing mmap calls in the compiler subprocess. Stock Lean allocation and read fallback. No global settings or compiler bytes changed. Kernel replay under complete runtime IR kept.",
+ "configurationUnchanged": {
+  "trust": true,
+  "proofObjects": true,
+  "IRSignatures": true,
+  "max_map_count": 65530
+ },
+ "allocation": 8192
+}

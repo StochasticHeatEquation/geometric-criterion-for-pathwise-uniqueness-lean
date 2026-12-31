@@ -1,0 +1,309 @@
+{
+  "compiler_receipts": [
+    {
+      "raw_sha256": "2e1503cd2cb042f1a33215a21c2571d8e685d49e329d4363828e3451a0250d1d",
+      "receipt": {
+        "cpu_count": 256,
+        "job_id": "7341199",
+        "lakeSHA256": "2242a9c340f63af2aab8b8475030e2fcffaa3f24a46ce6851747a797e9e6b429",
+        "memory_budget_gib": 240,
+        "platform": "Linux-4.18.0-553.8.1.el8_10.x86_64-x86_64-with-glibc2.28",
+        "sha256": "d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490",
+        "version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+        "workers": 40
+      }
+    },
+    {
+      "raw_sha256": "bca7a07242bc3c34cf40aa0525bbc44d428b28b80f23fa209b41dddfd37ecdfd",
+      "receipt": {
+        "cpu_count": 256,
+        "job_id": "7344243",
+        "lakeSHA256": "2242a9c340f63af2aab8b8475030e2fcffaa3f24a46ce6851747a797e9e6b429",
+        "memory_budget_gib": 240,
+        "platform": "Linux-4.18.0-553.8.1.el8_10.x86_64-x86_64-with-glibc2.28",
+        "sha256": "d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490",
+        "version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+        "workers": 40
+      }
+    },
+    {
+      "raw_sha256": "871e6d5ad74ce002cb00804945dae676d9ce1a9b06f9adda25ddd6f27ed5d62a",
+      "receipt": {
+        "cpu_count": 256,
+        "job_id": "7352410",
+        "lakeSHA256": "2242a9c340f63af2aab8b8475030e2fcffaa3f24a46ce6851747a797e9e6b429",
+        "memory_budget_gib": 240,
+        "platform": "Linux-4.18.0-553.8.1.el8_10.x86_64-x86_64-with-glibc2.28",
+        "sha256": "d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490",
+        "version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+        "workers": 40
+      }
+    }
+  ],
+  "dependency_pin_receipts": [
+    {
+      "raw_sha256": "dccb472fb999395c74c78b186705ac52ef8512bfa3b46548e1948a7a290d225d",
+      "receipt": {
+        "Cli": {
+          "rev": "34f029c3662d55f9d83b8231c636030769aaa555",
+          "url": "https://github.com/leanprover/lean4-cli"
+        },
+        "LeanSearchClient": {
+          "rev": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+          "url": "https://github.com/leanprover-community/LeanSearchClient"
+        },
+        "Qq": {
+          "rev": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+          "url": "https://github.com/leanprover-community/quote4"
+        },
+        "aesop": {
+          "rev": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+          "url": "https://github.com/leanprover-community/aesop"
+        },
+        "batteries": {
+          "rev": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+          "url": "https://github.com/leanprover-community/batteries"
+        },
+        "importGraph": {
+          "rev": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+          "url": "https://github.com/leanprover-community/import-graph"
+        },
+        "mathlib": {
+          "rev": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+          "url": "https://github.com/leanprover-community/mathlib4"
+        },
+        "plausible": {
+          "rev": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+          "url": "https://github.com/leanprover-community/plausible"
+        },
+        "proofwidgets": {
+          "rev": "b73b2425e20b658d63cd5ae2ed30be6348834470",
+          "url": "https://github.com/leanprover-community/ProofWidgets4"
+        }
+      }
+    },
+    {
+      "raw_sha256": "dccb472fb999395c74c78b186705ac52ef8512bfa3b46548e1948a7a290d225d",
+      "receipt": {
+        "Cli": {
+          "rev": "34f029c3662d55f9d83b8231c636030769aaa555",
+          "url": "https://github.com/leanprover/lean4-cli"
+        },
+        "LeanSearchClient": {
+          "rev": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+          "url": "https://github.com/leanprover-community/LeanSearchClient"
+        },
+        "Qq": {
+          "rev": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+          "url": "https://github.com/leanprover-community/quote4"
+        },
+        "aesop": {
+          "rev": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+          "url": "https://github.com/leanprover-community/aesop"
+        },
+        "batteries": {
+          "rev": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+          "url": "https://github.com/leanprover-community/batteries"
+        },
+        "importGraph": {
+          "rev": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+          "url": "https://github.com/leanprover-community/import-graph"
+        },
+        "mathlib": {
+          "rev": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+          "url": "https://github.com/leanprover-community/mathlib4"
+        },
+        "plausible": {
+          "rev": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+          "url": "https://github.com/leanprover-community/plausible"
+        },
+        "proofwidgets": {
+          "rev": "b73b2425e20b658d63cd5ae2ed30be6348834470",
+          "url": "https://github.com/leanprover-community/ProofWidgets4"
+        }
+      }
+    },
+    {
+      "raw_sha256": "dccb472fb999395c74c78b186705ac52ef8512bfa3b46548e1948a7a290d225d",
+      "receipt": {
+        "Cli": {
+          "rev": "34f029c3662d55f9d83b8231c636030769aaa555",
+          "url": "https://github.com/leanprover/lean4-cli"
+        },
+        "LeanSearchClient": {
+          "rev": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+          "url": "https://github.com/leanprover-community/LeanSearchClient"
+        },
+        "Qq": {
+          "rev": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+          "url": "https://github.com/leanprover-community/quote4"
+        },
+        "aesop": {
+          "rev": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+          "url": "https://github.com/leanprover-community/aesop"
+        },
+        "batteries": {
+          "rev": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+          "url": "https://github.com/leanprover-community/batteries"
+        },
+        "importGraph": {
+          "rev": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+          "url": "https://github.com/leanprover-community/import-graph"
+        },
+        "mathlib": {
+          "rev": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+          "url": "https://github.com/leanprover-community/mathlib4"
+        },
+        "plausible": {
+          "rev": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+          "url": "https://github.com/leanprover-community/plausible"
+        },
+        "proofwidgets": {
+          "rev": "b73b2425e20b658d63cd5ae2ed30be6348834470",
+          "url": "https://github.com/leanprover-community/ProofWidgets4"
+        }
+      }
+    }
+  ],
+  "drivers": {
+    "heartbeat-resume.py": "bb4af8c8b0132ebcf2df200422808774d2b207c9864f1c2985fb7542a1f4c1a1",
+    "initial-cold-offline.py": "9b2a64e803a2808045458f453de755b9e77991a1b1fc0d8bf85d253870310bdd",
+    "mmap-resume.py": "9fe5a9fc3306682f589ed60426223edf44ee11e998ac70a3971137c568553945"
+  },
+  "jobs": [
+    {
+      "AllocCPUS": "96",
+      "Elapsed": "02:31:00",
+      "End": "2026-12-31T12:51:07",
+      "ExitCode": "1:0",
+      "JobID": "7341199",
+      "ReqMem": "320G",
+      "Start": "2026-12-31T10:20:07",
+      "State": "FAILED"
+    },
+    {
+      "AllocCPUS": "96",
+      "Elapsed": "05:55:27",
+      "End": "2026-12-31T19:00:32",
+      "ExitCode": "1:0",
+      "JobID": "7344243",
+      "ReqMem": "320G",
+      "Start": "2026-12-31T13:05:05",
+      "State": "FAILED"
+    },
+    {
+      "AllocCPUS": "96",
+      "Elapsed": "00:27:29",
+      "End": "2026-12-31T19:45:07",
+      "ExitCode": "0:0",
+      "JobID": "7352410",
+      "ReqMem": "320G",
+      "Start": "2026-12-31T19:17:38",
+      "State": "COMPLETED"
+    }
+  ],
+  "migrations": [
+    {
+      "audit_sha256": "96c159217f7713bcb02d18175cc6370f5284d501aec17cc96ac3ac2452ef7178",
+      "audited_dependency_files": 147376,
+      "audited_successful_modules": 6643,
+      "migration": {
+        "audit_sha": "96c159217f7713bcb02d18175cc6370f5284d501aec17cc96ac3ac2452ef7178",
+        "job": "7344243",
+        "new_driver": "bb4af8c8b0132ebcf2df200422808774d2b207c9864f1c2985fb7542a1f4c1a1",
+        "new_state": "1a957e42e2026bb71cfc3f83601cb31b7bd5690f808381fd66bba211a33823f8",
+        "old_driver": "9b2a64e803a2808045458f453de755b9e77991a1b1fc0d8bf85d253870310bdd",
+        "old_state": "b641a25b0c6da98545a95f81db5fa1048d71c25aa63966d26f8206a6392f191d"
+      },
+      "original_old_state_sha256": "b641a25b0c6da98545a95f81db5fa1048d71c25aa63966d26f8206a6392f191d"
+    },
+    {
+      "audit_sha256": "2973ffb220eab51f6f73003eea827c9e53ca5bddd0e5d870082acd03fdfd43f9",
+      "audited_dependency_files": 147376,
+      "audited_successful_modules": 17448,
+      "migration": {
+        "audit_sha": "2973ffb220eab51f6f73003eea827c9e53ca5bddd0e5d870082acd03fdfd43f9",
+        "job": "7352410",
+        "new_driver": "9fe5a9fc3306682f589ed60426223edf44ee11e998ac70a3971137c568553945",
+        "new_state": "017f1bc210cb6c3bac7b9a7e31b9ea6be61775124c5e110e2b3d4f4b4576c983",
+        "old_driver": "bb4af8c8b0132ebcf2df200422808774d2b207c9864f1c2985fb7542a1f4c1a1",
+        "old_state": "1a957e42e2026bb71cfc3f83601cb31b7bd5690f808381fd66bba211a33823f8"
+      },
+      "original_old_state_sha256": "1a957e42e2026bb71cfc3f83601cb31b7bd5690f808381fd66bba211a33823f8"
+    }
+  ],
+  "resource_failures": [
+    {
+      "module": "Unified.Local18.WeakHeightLowRandomRead",
+      "normalized_actual_log": "<RUN_ROOT>/source/Unified/Local18/WeakHeightLowRandomRead.lean:56:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n'Unified.Local18.random_height_read_on_slab' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Unified.Local18.random_height_read_on_slab_prod' does not depend on any axioms\n",
+      "raw_log_sha256": "5d7ccc3c98a91a5cfd8b8c0d3bfd632911712bad935e9150ac46053ea87d156f",
+      "raw_receipt_sha256": "fd77205c699c011b6b3936bd7369690f98c2009b2ecfefda75d76c8ab1db0a5a",
+      "receipt": {
+        "cmd": [
+          "<RUN_ROOT>/lean-4.37.0-linux/bin/lean",
+          "-j1",
+          "-R",
+          "<RUN_ROOT>/source",
+          "-o",
+          "<RUN_ROOT>/work/obj/Unified/Local18/WeakHeightLowRandomRead.olean",
+          "<RUN_ROOT>/source/Unified/Local18/WeakHeightLowRandomRead.lean"
+        ],
+        "elapsed": 20.21803903579712,
+        "exit": 1,
+        "log": "5d7ccc3c98a91a5cfd8b8c0d3bfd632911712bad935e9150ac46053ea87d156f",
+        "obj": null,
+        "src": "6220064fc12a55385e9b782e30826f5335b9a504f2a510ee1dfdd6fa3801a247",
+        "start": 1798692615.5682256
+      }
+    },
+    {
+      "module": "Unified.Local18.WeakHeightLowRead",
+      "normalized_actual_log": "<RUN_ROOT>/source/Unified/Local18/WeakHeightLowRead.lean:56:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n'Unified.Local18.weak_height_read_on_slab' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Unified.Local18.weak_height_read_on_slab_prod' does not depend on any axioms\n",
+      "raw_log_sha256": "ed1fda8a66d760f86e6a90dc0354ff489831212e7d4fcc2c74292f39857f49af",
+      "raw_receipt_sha256": "e48e6bdddaffa30f7e7426c09f69addcd305f0558b7e80307a45744eea0b18a7",
+      "receipt": {
+        "cmd": [
+          "<RUN_ROOT>/lean-4.37.0-linux/bin/lean",
+          "-j1",
+          "-R",
+          "<RUN_ROOT>/source",
+          "-o",
+          "<RUN_ROOT>/work/obj/Unified/Local18/WeakHeightLowRead.olean",
+          "<RUN_ROOT>/source/Unified/Local18/WeakHeightLowRead.lean"
+        ],
+        "elapsed": 15.020657300949097,
+        "exit": 1,
+        "log": "ed1fda8a66d760f86e6a90dc0354ff489831212e7d4fcc2c74292f39857f49af",
+        "obj": null,
+        "src": "083cf33ad9c68acafcd44bbae27e02d0f1b1ce2f051e212b1c7a0e7f68967cd0",
+        "start": 1798692612.5338643
+      }
+    },
+    {
+      "module": "L18A25Assembly",
+      "normalized_actual_log": "<RUN_ROOT>/source/L18A25Assembly.lean:1:0: error: failed to allocate 505456 bytes for file '<RUN_ROOT>/work/obj/Unified/Joint104/PreBatch836.olean' after mapping it failed: Cannot allocate memory; the process may have reached its memory mapping limit, which can be raised with `sysctl vm.max_map_count=1048576`\n",
+      "raw_log_sha256": "2f85d8fb740dc5c29ca9ad5dfa9f5b6abbc009c100d7841f68bec14a3d06d4b5",
+      "raw_receipt_sha256": "40cf623256e90387a86c4eb2473ad23889732255717dd48b9619657bd39caace",
+      "receipt": {
+        "cmd": [
+          "<RUN_ROOT>/lean-4.37.0-linux/bin/lean",
+          "-j1",
+          "-R",
+          "<RUN_ROOT>/source",
+          "-DmaxHeartbeats=4000000",
+          "-o",
+          "<RUN_ROOT>/work/obj/L18A25Assembly.olean",
+          "<RUN_ROOT>/source/L18A25Assembly.lean"
+        ],
+        "elapsed": 33.00547552108765,
+        "exit": 1,
+        "log": "2f85d8fb740dc5c29ca9ad5dfa9f5b6abbc009c100d7841f68bec14a3d06d4b5",
+        "obj": null,
+        "src": "38afbefd63abad9996cd394b5a8f210ceae46c79c0110e2cf3390e6c59c0d13a",
+        "start": 1798714799.042608
+      }
+    }
+  ],
+  "same_cold_run": true,
+  "total_allocated_walltime": "08:53:56"
+}

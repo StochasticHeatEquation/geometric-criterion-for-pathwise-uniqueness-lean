@@ -1,0 +1,96 @@
+import KilledCoord45
+
+/-! Full-line future projection on each actual white integral. Taking
+a countable Hilbert basis allows simultaneous vector identification. -/
+open MeasureTheory ProbabilityTheory Set Filter Topology SheTheorem
+open scoped NNReal ENNReal RealInnerProductSpace
+noncomputable section
+namespace Unified.DotTakeover.L44
+open Unified Unified.Stable Unified.Theory10 Unified.Theory10.Window
+open SHEUnified.R2
+open Unified.Theory07.Killing (Wiener Wiener_brownian)
+set_option maxHeartbeats 1400000
+
+variable {Ω : Type*} [m : MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
+    {a : Index} {F : Filtration ℝ≥0 m} {D : MarkedPRM a P F}
+    {U : Set ℝ} {c u v : ℝ≥0 → Ω → ℝ → ℝ} {T s : ℝ≥0} {L : ℝ}
+    {ξ : Law Ω} {X Y : ℝ≥0 → Law Ω} {G : Set (ℝ≥0 × ℝ)} {r : List Stage}
+    {z : Stage} {A : Calendar45} {t : ℝ≥0} {W : WhiteNoise P F} {R : Noise45 Ω}
+
+open RegularizedBounds (mass)
+open Unified.Gaussian (pair)
+open Unified.Resolve
+open Unified.Theory10.Window
+
+open Unified.Conv Unified.Couple.Lip
+open Unified.LinearInputs16 Unified.LinearInputs16.Unique Unified.Group16Stop
+open OrderChain OrderChain.StabilityB OrderChain.Terminal OrderChain.Projection
+open Unified.Theory11.White43
+open scoped Unified.Conv
+variable {ν : Law Ω} {I : ℝ × ℝ} [F.IsComplete P] [F.IsRightContinuous]
+
+open Unified.Theory11.Restart43 (move move_atom move_inner move_ae tr transfer strip_eq initial_pair)
+variable {l h : ℝ≥0} {x : Space}
+
+
+def linked45 (W : WhiteNoise P F) (T : ℝ≥0)
+    (ν : Law Ω) (c v : ScalarField Ω) (ω : Ω) :=
+  Conv.init T (ν ω) + walsh45 W T c v ω
+
+theorem row_start45 (l h : ℝ≥0) (x : Space) (μ : FiniteMeasure ℝ) :
+    (∫ y, restartTest (l+h) l (move (-(l:ℝ)) x) y ∂μ.toMeasure) =
+      ⟪x,Conv.init h μ⟫ := by
+  rw [Conv.init,← integral_inner (Conv.atom_integrable h 0 μ)]
+  apply integral_congr_ae
+  filter_upwards with y
+  unfold restartTest
+  rw [move_inner]
+  simpa only [add_zero] using congrArg (fun z : Space => ⟪x,z⟫) (move_atom l 0 h y)
+
+theorem row_read45 (hy : states W (l+h) valid_line45 ν (noneInserted F) c v Y)
+    (pc : PredictableField F c) (hL : 0 ≤ L) (hc : ∀ s ω y, ‖c s ω y‖ ≤ L)
+    (hv : Group16Stop.FieldL2 P F (l+h) v) (x : Space) :
+    ∀ᵐ ω ∂P, ⟪outside45 l x,linked45 W (l+h) ν c v ω⟫ =
+      ⟪x,linked45 (Shift.white W l) h (Y l) (later l c) (later l v) ω⟫ := by
+  let y := move (-(l:ℝ)) x
+  let φ := restartTest (l+h) l y
+  have p : PredictableField (restart F l) (later l c) :=
+    Shift.realField (τ := fun _ => l) (isStoppingTime_const F l) pc
+  obtain ⟨J,hJ,eJ⟩ := walsh_read45 W (outside45 l x) pc hL hc hv
+  obtain ⟨K,hK,h0⟩ := white_segment45 hJ l
+  obtain ⟨I,hI,eI⟩ := walsh_read45 (Shift.white W l) x p hL
+    (fun s => hc (l+s)) (field_at_cut45 (l := l) (h := h) le_rfl hv)
+  rw [← shift_row45] at hI
+  have hφ : BTest φ := restart_test_bound (l+h) l y
+  obtain ⟨M,hM,eM⟩ := no_source_white45 hy pc hL hc hv (t := l) le_self_add hφ
+  have e : ∀ q ω z, integrand45 l c v (heatTest l φ) q ω z =
+      if q ∈ Ioc 0 l then integrand45 (l+h) c v (row45 (l+h) (outside45 l x)) q ω z
+      else 0 := by
+    intro q ω z
+    by_cases hq : q ∈ Ioc 0 l
+    · have hq' : q ∈ Ioc 0 (l+h) := ⟨hq.1,hq.2.trans le_self_add⟩
+      simp only [integrand45,ite_eq_left hq,ite_eq_left hq',row45,outside45,
+        restart_test_value _ _ _ hq.2]
+      rfl
+    simp [integrand45,hq]
+  have e' : ∀ q ω z, segment45 l (l+h) c v (row45 (l+h) (outside45 l x)) q ω z =
+      if q ∈ Ioc l (l+h) then integrand45 (l+h) c v (row45 (l+h) (outside45 l x)) q ω z
+      else 0 := by
+    intro q ω z
+    by_cases hq : q ∈ Ioc l (l+h)
+    · have hq' : q ∈ Ioc 0 (l+h) := ⟨lt_of_le_of_lt bot_le hq.1,hq.2⟩
+      simp [integrand45,segment45,hq,hq']
+    simp [segment45,hq]
+  have hz : J 0 =ᵐ[P] 0 := by
+    obtain ⟨p',b,rfl⟩ := hJ
+    exact ae_of_all _ fun ω => by simp [(localIntegral_spec W p' b).2.1]
+  filter_upwards [eJ,eI,eM,hz,h0,white_local45 W (show 0 ≤ l from bot_le) hJ hM e,
+    white_local45 W le_self_add hJ hK e',white_relative45 hK hI] with ω hj hi hm hn hk h1 h2 h3
+  change (∫ z, restartTest (l+h) l (move (-(l:ℝ)) x) z ∂(Y l ω).toMeasure) =
+      massRead (heatTest l (restartTest (l+h) l (move (-(l:ℝ)) x))) 0 (ν ω) + M l ω at hm
+  rw [row_start45,h1,hn,Pi.zero_apply] at hm
+  rw [linked45,linked45,inner_add_right,inner_add_right,hj,hi,h3 h,h2,hk,Pi.zero_apply,hm]
+  rw [outside45,initial_pair]
+  ring
+
+end Unified.DotTakeover.L44

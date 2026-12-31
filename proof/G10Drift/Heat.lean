@@ -1,0 +1,213 @@
+import Unified.Local17.LargePrice
+import Unified.Local17.PhysicalAverage
+import Unified.Local17.ProcessInterface
+import Group12Main.Thresholds
+
+/-! Kernel-level heat and compact occupation estimates. The fixed unit interval
+bound suffices. Adapted from Group12Main.Thermal to remove the dependence on
+the full project entry and the specific choice of realization. -/
+noncomputable section
+open MeasureTheory Filter Set SheTheorem Unified
+open ProbabilityTheory hiding moment
+open scoped Topology ENNReal NNReal
+open Unified.Local17 Unified.Local17.Physical
+open SHEUnified.Group12.Drift
+namespace SHEUnified.Group10Drift
+variable {K : Law} {k b s D l m C : ℝ}
+
+/-- Properties supplied by actual_states, actual_scaling and power_half. -/
+structure KernelData (K : Law) (k : ℝ) : Prop where
+  markov : ∀ t, IsMarkovKernel (K t)
+  initial : ∀ μ, K 0 μ = Measure.dirac μ
+  absorb : ∀ t, K t 0 = Measure.dirac 0
+  scale : scaling K k
+  unit : unitMean K
+  half : 1/2 ≤ k
+
+theorem probQ (hK : KernelData K k) (hs : s ∈ Ioc (0:ℝ) 1) (μ : FM) :
+    IsProbabilityMeasure (full K k s μ) := by
+  let := hK.markov
+  exact ⟨full_mass _ μ (heat_of_unit hK.scale hK.unit hK.initial s hs μ)⟩
+
+theorem zoom_mean (hK : KernelData K k)
+    (hs : s ∈ Ioc (0:ℝ) 1) (hd : 0 < D) (μ : FM) :
+    Integrable (fun ν => moment ν D) (full K k s μ) ∧
+    (∫ ν, moment ν D ∂full K k s μ) = s^(-k) * moment μ (1+(D-1)*s) := by
+  have h := mean_of_unit hK.scale hK.unit hK.initial (1-s).toNNReal (mul_pos hs.1 hd) μ
+  unfold meanAt at h
+  rw [Real.coe_toNNReal _ (sub_nonneg.mpr hs.2),show 1-s+s*D = 1+(D-1)*s by ring] at h
+  have mm := moment_meas hd
+  rw [full,Kernel.map_apply _ (focus_meas _ _ _),
+    integrable_map_measure mm.aestronglyMeasurable (focus_meas _ _ _).aemeasurable,
+    integral_map (focus_meas _ _ _).aemeasurable mm.aestronglyMeasurable]
+  simp only [Function.comp_def,focus_probe hs.1 hd,integral_const_mul,h.2]
+  exact ⟨h.1.const_mul _,trivial⟩
+
+theorem heat_dom {t : ℝ} (ht : t ∈ Icc (1:ℝ) D) (μ : FM) :
+    moment μ t ≤ Real.sqrt D * moment μ D := by
+  have tp := zero_lt_one.trans_le ht.1
+  have dp := tp.trans_le ht.2
+  unfold moment
+  rw [← integral_const_mul]
+  refine integral_mono (moment_int _ tp) ((moment_int _ dp).const_mul _) ?_
+  intro z
+  change heatKernel t z ≤ Real.sqrt D * heatKernel D z
+  rw [heatKernel, ite_eq_left tp, heatKernel, ite_eq_left dp,
+    Real.sqrt_mul (by positivity : 0 ≤ 2*Real.pi) D, mul_inv_rev, ← mul_assoc,
+    ← mul_assoc, mul_inv_cancel₀ (by positivity : Real.sqrt D ≠ 0), one_mul]
+  refine mul_le_mul (inv_anti₀ (by positivity : 0 < Real.sqrt (2*Real.pi))
+    (Real.sqrt_le_sqrt (le_mul_of_one_le_right (by positivity) ht.1)))
+    (Real.exp_le_exp.mpr ?_) (Real.exp_pos _).le (by positivity)
+  rw [neg_div,neg_div,neg_le_neg_iff]
+  exact div_le_div_of_nonneg_left (sq_nonneg _) (by positivity)
+    (mul_le_mul_of_nonneg_left ht.2 (by norm_num))
+
+theorem cost_mean (hK : KernelData K k)
+    (hs : s ∈ Ioc (0:ℝ) 1) (hd : 1 ≤ D) (μ : FM) :
+      (∫ ν, moment ν D ∂full K k s μ) ≤ (s^(-k)*Real.sqrt D) * moment μ D := by
+  rw [(zoom_mean hK hs (zero_lt_one.trans_le hd) μ).2,mul_assoc]
+  have ht : 1+(D-1)*s ∈ Icc (1:ℝ) D := by
+    constructor
+    · exact le_add_of_nonneg_right (mul_nonneg (sub_nonneg.mpr hd) hs.1.le)
+    · linarith [mul_le_of_le_one_right (sub_nonneg.mpr hd) hs.2]
+  exact mul_le_mul_of_nonneg_left (heat_dom ht μ) (Real.rpow_nonneg hs.1.le _)
+
+def occupied (R : ℝ) : Set FM :=
+  {ν | 0 < ν.toMeasure (Icc (-R) R)}
+
+lemma occ_meas (R : ℝ) : MeasurableSet (occupied R) :=
+  measurableSet_lt measurable_const ((Measure.measurable_coe measurableSet_Icc).comp
+    (show Measurable (fun ν : FM => ν.toMeasure) from measurable_subtypeVal))
+
+def UnitBound (K : Law) : Prop :=
+  ∃ A : ℝ, 0 ≤ A ∧ ∀ μ : FM, (K 1 μ).real (occupied 2) ≤ A * moment μ 4
+
+lemma occ_pull (hs : 0 < s) (k x R : ℝ) :
+    focus s k x ⁻¹' occupied R =
+      {ν : FM | 0 < ν.toMeasure (Icc (x-Real.sqrt s*R) (x+Real.sqrt s*R))} := by
+  have sp := Real.sqrt_pos.mpr hs
+  have hp := ENNReal.ofReal_pos.mpr (Real.rpow_pos_of_pos hs (-k-1/2))
+  have e : (fun z : ℝ => (z-x)/Real.sqrt s) ⁻¹' Icc (-R) R =
+      Icc (x-Real.sqrt s*R) (x+Real.sqrt s*R) := by
+    ext z
+    simp only [mem_preimage,mem_Icc,le_div_iff₀ sp,div_le_iff₀ sp]
+    constructor <;> rintro ⟨l,u⟩ <;> constructor <;> linarith
+  ext ν
+  change 0 < (ENNReal.ofReal (s^(-k-1/2)) • ν.toMeasure.map
+    (fun z : ℝ => (z-x)/Real.sqrt s)) (Icc (-R) R) ↔ _
+  rw [smul_apply,smul_eq_mul,Measure.map_apply (by fun_prop) measurableSet_Icc,e]
+  change 0 < _ * ν.toMeasure _ ↔ 0 < ν.toMeasure _
+  simp only [pos_iff_ne_zero, mul_ne_zero_iff]
+  exact ⟨And.right, fun h => ⟨hp.ne',h⟩⟩
+
+/-- The translated width-four read is bounded by the input price, including
+    non-atomic and singular starts. -/
+lemma translated_heat (hs : s ∈ Ioc (0:ℝ) 1) (k x : ℝ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ μ : FM, moment (focus s k x μ) 4 ≤ C * moment μ 128 := by
+  let A := (Real.sqrt (2*Real.pi*4))⁻¹
+  let B := (Real.sqrt (2*Real.pi*128))⁻¹
+  have sp := hs.1
+  have ap : 0 < A := by unfold A; positivity
+  have bp : 0 < B := by unfold B; positivity
+  let L := A * Real.exp (x^2/8) / B
+  have lp : 0 < L := by unfold L; positivity
+  let f := fun z : ℝ => (z-x)/Real.sqrt s
+  have cf : Continuous f := by unfold f; fun_prop
+  have e (z : ℝ) : heatKernel 4 (f z) ≤ L * heatKernel 128 z := by
+    have p : (z-x)^2 ≤ ((z-x)/Real.sqrt s)^2 := by
+      rw [div_pow,Real.sq_sqrt sp.le]
+      exact le_div_self (sq_nonneg _) sp hs.2
+    have q : -(f z)^2/(2*4) ≤ x^2/8 + -z^2/(2*128) := by
+      unfold f
+      nlinarith [sq_nonneg (z-2*x),sq_nonneg z]
+    rw [heatKernel, ite_eq_left (by norm_num : (0:ℝ) < 4),
+      heatKernel,ite_eq_left (by norm_num : (0:ℝ)<128)]
+    change A * _ ≤ L * (B * _)
+    apply (mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr q) ap.le).trans
+    rw [Real.exp_add,← mul_assoc,← mul_assoc,show L*B = A * Real.exp (x^2/8)
+      from div_mul_cancel₀ _ bp.ne']
+  refine ⟨s^(-k-1/2) * L,by positivity,fun μ => ?_⟩
+  change (∫ z, heatKernel 4 z ∂(ENNReal.ofReal (s^(-k-1/2)) • μ.toMeasure.map f)) ≤ _
+  rw [integral_smul_measure,ENNReal.toReal_ofReal (by positivity),smul_eq_mul,
+    integral_map cf.measurable.aemeasurable
+      (continuous_heatKernel (by norm_num : (0:ℝ)<4)).aestronglyMeasurable,mul_assoc]
+  apply mul_le_mul_of_nonneg_left _ (Real.rpow_nonneg sp.le _)
+  unfold moment
+  rw [← integral_const_mul]
+  exact integral_mono_of_nonneg (ae_of_all _ fun _ => heatKernel_nonneg _ _)
+    ((moment_int _ (by norm_num : (0:ℝ)<128)).const_mul _) (ae_of_all _ e)
+
+theorem physical_compact (hK : KernelData K k)
+    (unit : UnitBound K) (hs : s ∈ Ioc (0:ℝ) 1) (R : ℝ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ μ : FM,
+      (K s.toNNReal μ).real (occupied R) ≤ C * moment μ 128 := by
+  classical
+  let : ∀ t, IsMarkovKernel (K t) := hK.markov
+  obtain ⟨A,pa,hold⟩ := unit
+  have sp := Real.sqrt_pos.mpr hs.1
+  let J (x : ℝ) := Icc (x-Real.sqrt s*2) (x+Real.sqrt s*2)
+  let E (x : ℝ) := {ν : FM | 0 < ν.toMeasure (J x)}
+  choose C hc cmp using translated_heat hs k
+  have bound (x : ℝ) (μ : FM) :
+      (K s.toNNReal μ).real (E x) ≤ A*C x * moment μ 128 := by
+    have h := hold (focus s k x μ)
+    have sc := hK.scale s s x hs.1 hs.1.le le_rfl μ
+    rw [div_self hs.1.ne',Real.toNNReal_one] at sc
+    change (K 1 (focus s k x μ)).real (occupied 2) ≤ _ at h
+    rw [← sc,map_measureReal_apply (focus_meas _ _ _) (occ_meas _),occ_pull hs.1] at h
+    exact h.trans ((mul_le_mul_of_nonneg_left (cmp x μ) pa).trans_eq (mul_assoc _ _ _).symm)
+  obtain ⟨T,_,fin,cov⟩ := (isCompact_Icc (a := -R) (b := R)).finite_cover_balls sp
+  let : Fintype T := fin.fintype
+  refine ⟨∑ x : T, A*C x.val,Finset.sum_nonneg fun x _ => mul_nonneg pa (hc _),fun μ => ?_⟩
+  have sub : occupied R ⊆ ⋃ x : T, E x.val := by
+    intro ν hν
+    have h : 0 < ν.toMeasure (⋃ x : T, J x.val) := by
+      refine lt_of_lt_of_le hν (measure_mono ?_)
+      intro y hy
+      obtain ⟨x,hx,hb⟩ := mem_iUnion₂.mp (cov hy)
+      refine mem_iUnion.mpr ⟨⟨x,hx⟩,?_⟩
+      rw [Metric.mem_ball,Real.dist_eq,abs_lt] at hb
+      exact ⟨by linarith [hb.1],by linarith [hb.2]⟩
+    exact mem_iUnion.mpr (exists_measure_pos_of_not_measure_iUnion_null h.ne')
+  rw [Finset.sum_mul]
+  exact (measureReal_mono sub).trans ((measureReal_iUnion_fintype_le _).trans
+    (Finset.sum_le_sum fun x _ => bound x.val μ))
+
+theorem compact_output (hK : KernelData K k)
+    (unit : UnitBound K) (hs : s ∈ Ioo (0:ℝ) 1) (R : ℝ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ μ : FM,
+      (full K (k) s μ).real (occupied R) ≤ C * moment μ 128 := by
+  have ht : 1-s ∈ Ioc (0:ℝ) 1 := ⟨sub_pos.mpr hs.2,sub_le_self _ hs.1.le⟩
+  obtain ⟨C,p,h⟩ := physical_compact hK unit ht (Real.sqrt s*R)
+  refine ⟨C,p,fun μ => ?_⟩
+  rw [full,Kernel.map_apply _ (focus_meas _ _ _),map_measureReal_apply
+    (focus_meas _ _ _) (occ_meas _),occ_pull hs.1,zero_add,zero_sub]
+  exact h μ
+
+end SHEUnified.Group10Drift
+end
+
+#check SHEUnified.Group10Drift.KernelData
+#print axioms SHEUnified.Group10Drift.KernelData
+#check SHEUnified.Group10Drift.probQ
+#print axioms SHEUnified.Group10Drift.probQ
+#check SHEUnified.Group10Drift.zoom_mean
+#print axioms SHEUnified.Group10Drift.zoom_mean
+#check SHEUnified.Group10Drift.heat_dom
+#print axioms SHEUnified.Group10Drift.heat_dom
+#check SHEUnified.Group10Drift.cost_mean
+#print axioms SHEUnified.Group10Drift.cost_mean
+#check SHEUnified.Group10Drift.occupied
+#print axioms SHEUnified.Group10Drift.occupied
+#check SHEUnified.Group10Drift.occ_meas
+#print axioms SHEUnified.Group10Drift.occ_meas
+#check SHEUnified.Group10Drift.UnitBound
+#print axioms SHEUnified.Group10Drift.UnitBound
+#check SHEUnified.Group10Drift.occ_pull
+#print axioms SHEUnified.Group10Drift.occ_pull
+#check SHEUnified.Group10Drift.translated_heat
+#print axioms SHEUnified.Group10Drift.translated_heat
+#check SHEUnified.Group10Drift.physical_compact
+#print axioms SHEUnified.Group10Drift.physical_compact
+#check SHEUnified.Group10Drift.compact_output
+#print axioms SHEUnified.Group10Drift.compact_output

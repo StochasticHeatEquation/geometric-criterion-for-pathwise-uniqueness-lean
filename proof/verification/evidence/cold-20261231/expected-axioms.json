@@ -1,0 +1,137 @@
+{
+  "DS5.RealRows.Front.Actual.detection": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "DS5.RealRows.Front.Actual.detection_original": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "DS5.RealRows.Front.Actual.marked_original": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "DS5.RealRows.Front.Actual.white_original": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "DS5.Success.V8.estimate28": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "DS5.Success.V8.marked_success28": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "DS5.Success.V8.white_success28": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "L18Link19.Delivery.historical_full": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "L18Link19.Delivery.historical_local": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "L18Link19.Delivery.historical_matrix": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "L18Link19.Delivery.original_dual": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "L18Link19.Delivery.original_shape": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "L18Link19.Delivery.panels_on_projected_record": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "SHEUnified.DC30.Growth20.on_witness": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "SHEUnified.DC30.Growth20.ordered_growth": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "SHEUnified.DC30.Growth20.original": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "SHEUnified.DC30.Growth20.original_weak": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "SHEUnified.OriginalSeparation.detection_v8_original": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "SHEUnified.OriginalSeparation.original_paper": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "SHEUnified.OriginalSeparation.physical_detection_original": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "SHEUnified.OriginalSeparation.separation_original": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "SHEUnified.OriginalSeparation.theorem_1_2": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "SHEUnified.OriginalSeparation.unified_original": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Unified.QuantZoom.Historical.at_witness": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Unified.QuantZoom.Historical.fixed": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Unified.QuantZoom.Historical.paper": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "Unified.QuantZoom.Historical.quantitative_return_original": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

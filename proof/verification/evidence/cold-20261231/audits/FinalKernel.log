@@ -1,0 +1,54 @@
+INPUT L18A28Historical 9
+INPUT GrowthOriginal20 5
+INPUT GrowthSupply20 6
+INPUT QZHistoricalReturn 4
+INPUT DS5R21Detection 1
+INPUT DS5R21Literal 5
+INPUT Unified.DotTakeover.SeparationUnifiedOriginal 4
+INPUT STV8Witness28 2
+INPUT STV8Window28 1
+INPUT STV8Both28 2
+INPUT STV8Historical28 3
+INPUT SHEOriginal 2
+Frontier 16, modules 12, entries 44, theorem entries 43, unsafe or partial 0
+Base modules 29151
+REPLAY L18A28Historical 9
+REPLAY GrowthOriginal20 5
+REPLAY GrowthSupply20 6
+REPLAY QZHistoricalReturn 4
+REPLAY DS5R21Detection 1
+REPLAY DS5R21Literal 5
+REPLAY Unified.DotTakeover.SeparationUnifiedOriginal 4
+REPLAY STV8Witness28 2
+REPLAY STV8Window28 1
+REPLAY STV8Both28 2
+REPLAY STV8Historical28 3
+REPLAY SHEOriginal 2
+KERNEL L18Link19.Delivery.historical_full
+KERNEL L18Link19.Delivery.historical_matrix
+KERNEL L18Link19.Delivery.panels_on_projected_record
+KERNEL L18Link19.Delivery.historical_local
+KERNEL L18Link19.Delivery.original_dual
+KERNEL L18Link19.Delivery.original_shape
+KERNEL Unified.QuantZoom.Historical.at_witness
+KERNEL Unified.QuantZoom.Historical.paper
+KERNEL Unified.QuantZoom.Historical.fixed
+KERNEL Unified.QuantZoom.Historical.quantitative_return_original
+KERNEL SHEUnified.DC30.Growth20.original
+KERNEL SHEUnified.DC30.Growth20.original_weak
+KERNEL SHEUnified.DC30.Growth20.ordered_growth
+KERNEL SHEUnified.DC30.Growth20.on_witness
+KERNEL DS5.Success.V8.estimate28
+KERNEL DS5.Success.V8.white_success28
+KERNEL DS5.Success.V8.marked_success28
+KERNEL DS5.RealRows.Front.Actual.detection
+KERNEL DS5.RealRows.Front.Actual.detection_original
+KERNEL DS5.RealRows.Front.Actual.white_original
+KERNEL DS5.RealRows.Front.Actual.marked_original
+KERNEL SHEUnified.OriginalSeparation.physical_detection_original
+KERNEL SHEUnified.OriginalSeparation.detection_v8_original
+KERNEL SHEUnified.OriginalSeparation.separation_original
+KERNEL SHEUnified.OriginalSeparation.unified_original
+KERNEL SHEUnified.OriginalSeparation.original_paper
+KERNEL SHEUnified.OriginalSeparation.theorem_1_2
+Kernel replay passed for 12 modules

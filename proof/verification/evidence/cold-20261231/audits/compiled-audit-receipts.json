@@ -1,0 +1,56 @@
+[
+  {
+    "artifacts": {
+      "VerifyOriginalV2.olean": "b53a5ea4611fafd5c62953acee5fe7e63c3110b6b9aa65a562aa6dd1675a9907"
+    },
+    "cmd": [
+      "<RUN_ROOT>/python311/bin/python3",
+      "<RUN_ROOT>/source/verification/portable/small_read.py",
+      "8192",
+      "<RUN_ROOT>/lean-4.37.0-linux/bin/lean",
+      "-j1",
+      "-R",
+      "<RUN_ROOT>/source/verification/checks",
+      "-DmaxHeartbeats=4000000",
+      "--setup=<RUN_ROOT>/work/setup/VerifyOriginalV2.json",
+      "-o",
+      "<RUN_ROOT>/work/obj/VerifyOriginalV2.olean",
+      "<RUN_ROOT>/source/verification/checks/VerifyOriginalV2.lean"
+    ],
+    "elapsed": 71.19766092300415,
+    "exit": 0,
+    "log": "defeecfc42ed9a63cd7608ec1c0f1609abc51f770fa7e97f9ad7d31e75dc591c",
+    "module": "VerifyOriginalV2",
+    "obj": "b53a5ea4611fafd5c62953acee5fe7e63c3110b6b9aa65a562aa6dd1675a9907",
+    "raw_receipt_sha256": "91dd28b216c4544c869c9ae884dd04ddec8b9c37ae3ba121356844b552028399",
+    "src": "a14aff80fee5c0b0d469229b936cee5128c63124b85e0df7a0c2363b7857c5f7",
+    "start": 1798717252.8327732
+  },
+  {
+    "artifacts": {
+      "FullKernelAxioms.olean": "2207443cbc2b9cdc8b6a29c1f0c6b885658bcd0f3cc0dc0064a681b020ca9f15"
+    },
+    "cmd": [
+      "<RUN_ROOT>/python311/bin/python3",
+      "<RUN_ROOT>/source/verification/portable/small_read.py",
+      "8192",
+      "<RUN_ROOT>/lean-4.37.0-linux/bin/lean",
+      "-j1",
+      "-R",
+      "<RUN_ROOT>/source/verification/all-axioms",
+      "-DmaxHeartbeats=4000000",
+      "--setup=<RUN_ROOT>/work/setup/FullKernelAxioms.json",
+      "-o",
+      "<RUN_ROOT>/work/obj/FullKernelAxioms.olean",
+      "<RUN_ROOT>/source/verification/all-axioms/FullKernelAxioms.lean"
+    ],
+    "elapsed": 80.32631254196167,
+    "exit": 0,
+    "log": "1e886314f233cc518519c38455300430248b50e7bf4c9d6d783f8121d042940f",
+    "module": "FullKernelAxioms",
+    "obj": "2207443cbc2b9cdc8b6a29c1f0c6b885658bcd0f3cc0dc0064a681b020ca9f15",
+    "raw_receipt_sha256": "5fab2c295930d4730e90e1ca995c3c17dc029a9a275bc37dc1832a887d4275b2",
+    "src": "aebbfcb4e3ea81cf9b9152be0647dd74d0481824425dd54ab515235fbd496b94",
+    "start": 1798717324.0411441
+  }
+]

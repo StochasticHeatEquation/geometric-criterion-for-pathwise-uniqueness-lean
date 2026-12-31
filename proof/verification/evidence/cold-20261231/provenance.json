@@ -1,0 +1,17 @@
+{
+  "raw_archive_bytes": 22738634,
+  "raw_archive_sha256": "6c2678565921ae97dd47d3f0f83155568332d1d03d97d1948990901a54b36e7f",
+  "raw_audit_log_sha256": {
+    "FinalKernel.log": "17520dd4931c4e4f5f0e16b75b04408e7a8e8874b5a31388bc7c5e0caef7bec2",
+    "FullKernelAxioms.log": "1e886314f233cc518519c38455300430248b50e7bf4c9d6d783f8121d042940f",
+    "VerifyOriginalV2.log": "defeecfc42ed9a63cd7608ec1c0f1609abc51f770fa7e97f9ad7d31e75dc591c"
+  },
+  "raw_file_manifest_sha256": "3525cf6eba01362d0fac8a67c3bc15ae737370578444d98a65eeea07d4e757f5",
+  "raw_files": 35024,
+  "raw_result_sha256": "d8630173e72dd36088b715043e7a82fa55b906d2c10c036004d326cd88f42f17",
+  "redactions": [
+    "Absolute private run-root path normalized to <RUN_ROOT> in commands and resource-failure text.",
+    "Provider/account paths and private operational wrapper logs omitted from publishable package; original evidence retained privately.",
+    "Three final audit logs and runtime adapters are byte-identical to actual raw files."
+  ]
+}
