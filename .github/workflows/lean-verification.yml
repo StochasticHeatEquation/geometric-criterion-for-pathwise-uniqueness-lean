@@ -28,7 +28,6 @@ jobs:
     env:
       EXPECTED_COMMIT: ${{ inputs.expected_commit }}
       APPROVE_COMPUTE: ${{ inputs.approve_compute }}
-      EVIDENCE_DIR: ${{ runner.temp }}/she-hpc-${{ github.run_id }}-${{ github.run_attempt }}
       GIT_CONFIG_COUNT: "1"
       GIT_CONFIG_KEY_0: core.autocrlf
       GIT_CONFIG_VALUE_0: "false"
@@ -47,6 +46,8 @@ jobs:
           persist-credentials: false
           clean: true
       - name: Verify exact checkout and run one independent cold build
+        env:
+          EVIDENCE_DIR: ${{ runner.temp }}/she-hpc-${{ github.run_id }}-${{ github.run_attempt }}
         run: |
           python proof/verification/actions-hpc/controller.py run
       - name: Cancel unfinished allocation on failure or cancellation
@@ -58,6 +59,6 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: she-cold-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ env.EVIDENCE_DIR }}/publish/
+          path: ${{ runner.temp }}/she-hpc-${{ github.run_id }}-${{ github.run_attempt }}/publish/
           if-no-files-found: error
           retention-days: 30
