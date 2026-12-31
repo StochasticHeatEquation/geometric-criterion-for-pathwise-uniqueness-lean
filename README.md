@@ -56,3 +56,7 @@ An independent clean-source build completed on 31 December 2026 with all 17,462 
 To reproduce the build, enter `proof/` first; see the verification guide below.
 
 The verification evidence, including the exact frozen source lock, compiler and root object hashes, and audit logs, is in [verification/evidence/cold-20261231/](proof/verification/evidence/cold-20261231/). See [verification/README.md](proof/verification/README.md) for the pinned environment and clean-source rebuild instructions.
+
+## License
+
+The original code contributions of Pei-Sen Li and Zhenyao Sun are released under the [MIT License](LICENSE). Third-party code retains its original licenses and attribution notices; see [UPSTREAM.md](proof/UPSTREAM.md), [LICENSE-SBM](LICENSE-SBM), and [LICENSE-SheTheorem](LICENSE-SheTheorem). The mathematical exposition in MainResults.pdf is not covered by the code license.
