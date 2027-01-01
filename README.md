@@ -2,7 +2,7 @@
 
 [![Lean build evidence verification](https://github.com/StochasticHeatEquation/geometric-criterion-for-pathwise-uniqueness-lean/actions/workflows/cold-build-evidence-verification.yml/badge.svg?branch=main&event=workflow_dispatch)](https://github.com/StochasticHeatEquation/geometric-criterion-for-pathwise-uniqueness-lean/actions/workflows/cold-build-evidence-verification.yml)
 
-Two complete Lean cold builds have passed. This workflow verifies their archived build evidence against the frozen source code.
+**Lean verification:** Two successful cold builds, with evidence verified against the frozen source code.
 
 This repository documents Lean-verified mathematical results obtained in a research project initiated by **Pei-Sen Li** and **Zhenyao Sun**, with substantial assistance from frontier large language models. A separate mathematical exposition is planned.
 
