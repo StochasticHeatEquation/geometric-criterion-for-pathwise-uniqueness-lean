@@ -1,6 +1,8 @@
 # A geometric criterion for pathwise uniqueness in the nonnegative stochastic heat equation
 
-[![Lean verification](https://github.com/StochasticHeatEquation/geometric-criterion-for-pathwise-uniqueness-lean/actions/workflows/lean-verification.yml/badge.svg?branch=main&event=workflow_dispatch)](https://github.com/StochasticHeatEquation/geometric-criterion-for-pathwise-uniqueness-lean/actions/workflows/lean-verification.yml)
+[![Cold-build evidence verification](https://github.com/StochasticHeatEquation/geometric-criterion-for-pathwise-uniqueness-lean/actions/workflows/cold-build-evidence-verification.yml/badge.svg?branch=main&event=workflow_dispatch)](https://github.com/StochasticHeatEquation/geometric-criterion-for-pathwise-uniqueness-lean/actions/workflows/cold-build-evidence-verification.yml)
+
+**Evidence audit:** this workflow checks archived cold-build records; it does not recompile Lean.
 
 This repository documents Lean-verified mathematical results obtained in a research project initiated by **Pei-Sen Li** and **Zhenyao Sun**, with substantial assistance from frontier large language models. A separate mathematical exposition is planned.
 
@@ -52,6 +54,8 @@ Upstream attribution and license notices are recorded in [`UPSTREAM.md`](../proo
 ## Verification and reproducibility
 
 An independent clean-source build completed on 31 December 2026 with all 17,462 project modules compiled, all 27 named theorem and axiom checks passed, 568,724 unique declarations audited, and 12 final modules replayed by the Lean kernel. The build used freshly compiled dependencies and project objects, with integrity-checked continuation across allocations and no imported build cache.
+
+A second clean-source build completed on 1 January 2027. The original GitHub-triggered run was cancelled following a controller connection timeout; the continuation revalidated the 16,107 completed module receipts and finished all 17,462 modules, with the same 27 standard-axiom checks, 568,724 audited declarations and 12 kernel-replayed modules. The final root object SHA256 is identical to the first clean-source build. The evidence is archived in [verification/evidence/cold-resumed-20270101/](../proof/verification/evidence/cold-resumed-20270101/). The original cancelled workflow remains a cancellation, not a successful GitHub compilation.
 
 To reproduce the build, enter `proof/` first; see the verification guide below.
 

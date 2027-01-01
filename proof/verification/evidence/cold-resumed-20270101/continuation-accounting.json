@@ -1,0 +1,27 @@
+{
+  "frozen_commit": "baadfe8c26ece14e67076276a9dbfc3574166aa7",
+  "prior_job": {
+    "job_id": "7355963",
+    "state": "CANCELLED",
+    "exit": "0:0",
+    "start_cst": "2026-12-31T23:58:10",
+    "end_cst": "2027-01-01T03:29:58",
+    "elapsed": "03:31:48",
+    "allocated_cpus": 96,
+    "requested_memory": "320G"
+  },
+  "resume_job": {
+    "job_id": "7359312",
+    "state": "COMPLETED",
+    "exit": "0:0",
+    "start_cst": "2027-01-01T05:10:10",
+    "end_cst": "2027-01-01T09:33:43",
+    "elapsed": "04:23:33",
+    "allocated_cpus": 96,
+    "requested_memory": "320G"
+  },
+  "result_sha256": "4796c9c70088697b0764eee134934a620ebe9f0595347a4826f7db95b8c3b0df",
+  "combined_elapsed": "07:55:21",
+  "time_zone": "UTC+08:00",
+  "note": "Original run cancelled after a controller connection timeout; resumed same clean-input build, validating all prior receipts. Raw scheduler accounting is retained privately; local identifiers omitted."
+}

@@ -1,0 +1,452 @@
+L18Link19.Delivery.historical_full : L18Link19.Delivery.Full
+'L18Link19.Delivery.historical_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+L18Link19.Delivery.historical_matrix : SHEUnified.R1.MatrixPass V19Receipt.table
+'L18Link19.Delivery.historical_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+L18Link19.Delivery.panels_on_projected_record : ∀ (i : Fin 35) (q : CertPaper.Panels),
+  have a := ⋯;
+  have d := L18Link19.decodedBox a i;
+  L18Link19.Direct.actualPanel d q (L18Link19.treeFor d q) ∧
+    Nonempty (L29Dual.Contents (L18Link19.bands19 a) (L18Link19.base d) (L18Link19.treeFor d q)) ∧
+      ∃ T,
+        L18Link19.ComesFrom (L18Link19.origin i) q T ∧
+          CertOrdered.check ((L18Link19.localBox21 i).U.n - 1) ((L18Link19.localBox21 i).V.n - 1) T
+              (L18Link19.treeFor d q) ∧
+            L18Link19.majorant i q T
+'L18Link19.Delivery.panels_on_projected_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+L18Link19.Delivery.historical_local : ∀ (i : Fin 35), L18Link19.Delivery.LocalAt i
+'L18Link19.Delivery.historical_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+L18Link19.Delivery.original_dual : L29Shape.DualStatement
+'L18Link19.Delivery.original_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+L18Link19.Delivery.original_shape : ∀ (α j : ℝ),
+  1 < α →
+    α ≤ 2 →
+      1 ≤ j →
+        j < 3 * (α - 1) / 2 →
+          √(3 / 2) - 1 / 2 ≤ (3 - α) / (2 * (α - j)) → (3 - α) / (2 * (α - j)) < 1 → L29Shape.ShapeStatement α j
+'L18Link19.Delivery.original_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Unified.QuantZoom.Historical.at_witness : ∀ {α j ρ : ℝ} {K : Unified.Local17.Physical.Law}
+  {F : MeasureTheory.FiniteMeasure ℝ → ℝ} {G : MeasureTheory.Measure ℝ → ℝ},
+  1 < α →
+    α ≤ 2 →
+      1 ≤ j →
+        j < 3 * (α - 1) / 2 →
+          SHEUnified.Group12.PaperWitness α (j / α) K ρ F G →
+            have k := (3 - α) / (2 * (α - j));
+            (3 / 4 ≤ k → k < 1 → 1 - k < ρ) ∧ (√(3 / 2) - 1 / 2 ≤ k → k ≤ 3 / 4 → 9 * k - 13 / 2 < ρ)
+'Unified.QuantZoom.Historical.at_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Unified.QuantZoom.Historical.paper : ∀ {α γ ρ : ℝ} {K : Unified.Local17.Physical.Law}
+  {F : MeasureTheory.FiniteMeasure ℝ → ℝ} {G : MeasureTheory.Measure ℝ → ℝ},
+  SHEUnified.Group12.PaperWitness α γ K ρ F G →
+    (3 / 4 ≤ Unified.Local17.Physical.powerIndex α γ →
+        Unified.Local17.Physical.powerIndex α γ < 1 → 1 - Unified.Local17.Physical.powerIndex α γ < ρ) ∧
+      (√(3 / 2) - 1 / 2 ≤ Unified.Local17.Physical.powerIndex α γ →
+        Unified.Local17.Physical.powerIndex α γ ≤ 3 / 4 → 9 * Unified.Local17.Physical.powerIndex α γ - 13 / 2 < ρ)
+'Unified.QuantZoom.Historical.paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Unified.QuantZoom.Historical.fixed : ∀ {γ : ℝ} (i : Option ↑Unified.Stable.Index)
+  (hg : 1 / Unified.Local17.Physical.orderedAlpha i ≤ γ ∧ γ < 1),
+  have K := Unified.Local17.Physical.orderedKernel i hg;
+  have k := Unified.Local17.Physical.powerIndex (Unified.Local17.Physical.orderedAlpha i) γ;
+  ∃ ρ F G,
+    SHEUnified.Group12.PaperWitness (Unified.Local17.Physical.orderedAlpha i) γ K ρ F G ∧
+      SHEUnified.L14Increment.rigidData i hg ρ F ∧
+        (∀ b ∈ Set.Ioo 0 1, SHEUnified.ZoomBridge.Literal.PaperSmoothing K k b) ∧
+          (3 / 4 ≤ k → k < 1 → 1 - k < ρ) ∧ (√(3 / 2) - 1 / 2 ≤ k → k ≤ 3 / 4 → 9 * k - 13 / 2 < ρ)
+'Unified.QuantZoom.Historical.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Unified.QuantZoom.Historical.quantitative_return_original : ∀ {α j : ℝ},
+  1 < α →
+    α ≤ 2 →
+      1 ≤ j →
+        j < 3 * (α - 1) / 2 →
+          have k := (3 - α) / (2 * (α - j));
+          ∃ K ρ F G,
+            SHEUnified.Group12.PaperWitness α (j / α) K ρ F G ∧
+              (3 / 4 ≤ k → k < 1 → 1 - k < ρ) ∧ (√(3 / 2) - 1 / 2 ≤ k → k ≤ 3 / 4 → 9 * k - 13 / 2 < ρ)
+'Unified.QuantZoom.Historical.quantitative_return_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SHEUnified.DC30.Growth20.original : ∀ {α γ ρ c C H ε : ℝ},
+  1 < α →
+    α ≤ 2 →
+      1 / α ≤ γ →
+        γ < 1 →
+          Unified.ManyLog.Return α γ ρ →
+            Unified.Local17.Physical.powerIndex α γ + ρ < 1 →
+              0 < c →
+                c < C →
+                  Unified.Local17.Physical.powerIndex α γ + 1 / 2 < H →
+                    0 < ε →
+                      have k := (3 - α) / (2 * (α - α * γ));
+                      have a := k + 1 / 2;
+                      ∃ U,
+                        1 ≤ U ∧
+                          ∃ J₀,
+                            ∀ J ≥ J₀,
+                              have h := (2 ^ J)⁻¹;
+                              ∃ η R,
+                                0 < η ∧
+                                  0 ≤ R ∧
+                                    ∀ {Ω : Type u_1} [m : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+                                      [inst : MeasureTheory.IsProbabilityMeasure P]
+                                      {F : MeasureTheory.Filtration NNReal m} [inst_1 : F.IsComplete P]
+                                      [inst_2 : F.IsRightContinuous] (ξ : ℝ) (A : Set ℝ) (d : ℝ)
+                                      (π : MeasureTheory.Measure ℝ) [MeasureTheory.IsProbabilityMeasure π]
+                                      (μ ν : MeasureTheory.FiniteMeasure ℝ) (X Y : Unified.Paths.Process Ω)
+                                      (u v : Unified.Paths.Field Ω),
+                                      0 < ξ →
+                                        ξ ≤ η →
+                                          A.OrdConnected →
+                                            Set.Icc (-R) R ⊆ A →
+                                              c * h ^ a ≤ d →
+                                                d ≤ C * h ^ a →
+                                                  ↑μ = ↑ν + ENNReal.ofReal d • π →
+                                                    ∫⁻ (y : ℝ), ENNReal.ofReal (y ^ 4) ∂π ≤ ENNReal.ofReal (C * h ^ 2) →
+                                                      (∀ s ∈ Set.Icc h 1,
+                                                          ∫⁻ (y : ℝ), ⋯ ∂↑ν ≤ ENNReal.ofReal (C * s ^ k)) →
+                                                        (α = 2 ∧ A = Set.univ ∧ ⋯ ∨ Bornology.IsBounded A ∧ ∃ δ, ⋯) →
+                                                          (∀ᵐ (w : Ω) ∂P, ∀ t ≤ 2, ↑(Y t w) ≤ ↑(X t w)) →
+                                                            have M := fun w t => ↑(X t w).mass - ↑(Y t w).mass;
+                                                            have Q := ⋯;
+                                                            ⋯
+'SHEUnified.DC30.Growth20.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SHEUnified.DC30.Growth20.original_weak : ∀ {α γ ρ c C H ε : ℝ},
+  1 < α →
+    α ≤ 2 →
+      1 / α ≤ γ →
+        γ < 1 →
+          Unified.ManyLog.Return α γ ρ →
+            Unified.Local17.Physical.powerIndex α γ + ρ < 1 →
+              0 < c →
+                c < C →
+                  Unified.Local17.Physical.powerIndex α γ + 1 / 2 < H →
+                    0 < ε →
+                      have k := (3 - α) / (2 * (α - α * γ));
+                      have a := k + 1 / 2;
+                      ∃ U δ,
+                        1 ≤ U ∧
+                          0 < δ ∧
+                            ∀ (J : ℕ),
+                              have h := (2 ^ J)⁻¹;
+                              h ≤ δ →
+                                ∃ η R,
+                                  0 < η ∧
+                                    0 ≤ R ∧
+                                      ∀ {Ω : Type u_1} [m : MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+                                        [inst : MeasureTheory.IsProbabilityMeasure P]
+                                        {F : MeasureTheory.Filtration NNReal m} [inst_1 : F.IsComplete P]
+                                        [inst_2 : F.IsRightContinuous] (D : Unified.Local16.ClockRoot.Driver P F α)
+                                        (b : Unified.Local16.Strong.Fixed α) (d : ℝ) (π : MeasureTheory.Measure ℝ)
+                                        [MeasureTheory.IsProbabilityMeasure π] (μ ν : MeasureTheory.FiniteMeasure ℝ)
+                                        (X Y : Unified.Paths.Process Ω) (u v : Unified.Paths.Field Ω),
+                                        b.ξ ≤ η →
+                                          Set.Icc (-R) R ⊆ b.A →
+                                            c * h ^ a ≤ d →
+                                              d ≤ C * h ^ a →
+                                                ↑μ = ↑ν + ENNReal.ofReal d • π →
+                                                  ∫⁻ (y : ℝ), ENNReal.ofReal (y ^ 4) ∂π ≤ ENNReal.ofReal (C * h ^ 2) →
+                                                    (∀ s ∈ Set.Icc h 1,
+                                                        ∫⁻ (y : ℝ),
+                                                            ENNReal.ofReal (SheTheorem.heatKernel (100 * s) (-y)) ∂↑ν ≤
+                                                          ENNReal.ofReal (C * s ^ k)) →
+                                                      Unified.Local16.SchemePath D b.scheme γ μ X u →
+                                                        Unified.Local16.SchemePath D b.scheme γ ν Y v →
+                                                          (∀ᵐ (w : Ω) ∂P, ∀ t ≤ 2, ↑(Y t w) ≤ ↑(X t w)) →
+                                                            have M := fun w t => ↑(X t w).mass - ↑(Y t w).mass;
+                                                            have Q := ⋯;
+                                                            ⋯
+'SHEUnified.DC30.Growth20.original_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SHEUnified.DC30.Growth20.ordered_growth : ∀ {α γ ρ : ℝ},
+  1 < α →
+    α ≤ 2 →
+      1 / α ≤ γ →
+        γ < 1 →
+          Unified.ManyLog.Return α γ ρ →
+            Unified.Local17.Physical.powerIndex α γ + ρ < 1 →
+              ∀ (c C : ℝ),
+                0 < c →
+                  c < C →
+                    ∀ (H ε : ℝ),
+                      Unified.Local17.Physical.powerIndex α γ + 1 / 2 < H →
+                        0 < ε →
+                          SHEUnified.DC30.Growth15.OriginalWithEvent α γ c C H ε ∧
+                            SHEUnified.DC30.Growth15.WeakGrowth α γ c C H ε
+'SHEUnified.DC30.Growth20.ordered_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SHEUnified.DC30.Growth20.on_witness : ∀ {α γ ρ : ℝ} {K : Unified.Local17.Physical.Law}
+  {F : Unified.Local17.Physical.FM → ℝ} {G : MeasureTheory.Measure ℝ → ℝ},
+  Unified.Local16.RootAux.Admissible α γ →
+    SHEUnified.Group12.PaperWitness α γ K ρ F G →
+      Unified.Local17.Physical.powerIndex α γ + ρ < 1 →
+        SHEUnified.DC30.UnitGain α γ ∧
+          (∀ (Cstar g : ℝ),
+              0 < Cstar →
+                0 < g →
+                  ∃ K z,
+                    2 < K ∧
+                      0 < z ∧
+                        z < 1 ∧
+                          ∀ (m0 : ℝ),
+                            0 < m0 →
+                              m0 ≤ z →
+                                ∃ η R,
+                                  0 < η ∧
+                                    0 < R ∧
+                                      SHEUnified.DC30.Growth15.LogAt α γ Cstar g K z m0 η R ∧
+                                        SHEUnified.DC30.Growth15.UnitAt α γ Cstar g K z m0 η R ∧
+                                          SHEUnified.DC30.Growth15.FixedAt α γ (Unified.Local17.Physical.powerIndex α γ)
+                                              Cstar g K z m0 η R ∧
+                                            ∀ (c C : ℝ),
+                                              SHEUnified.DC30.Growth15.ScaledAt α γ
+                                                (Unified.Local17.Physical.powerIndex α γ) c C Cstar g K z m0 η R) ∧
+            ∀ (c C : ℝ),
+              0 < c →
+                c < C →
+                  ∀ (H ε : ℝ),
+                    Unified.ManyLog.exponentA α γ < H →
+                      0 < ε →
+                        SHEUnified.DC30.Growth15.OriginalWithEvent α γ c C H ε ∧
+                          SHEUnified.DC30.Growth15.WeakGrowth α γ c C H ε
+'SHEUnified.DC30.Growth20.on_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DS5.Success.V8.estimate28 : ∀ {α γ ρ : ℝ}, DS5.Success.V8.OrderedGrowthEstimate α γ ρ
+'DS5.Success.V8.estimate28' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DS5.Success.V8.white_success28 : ∀ {γ ρ c C H q : ℝ},
+  1 / 2 ≤ γ →
+    γ < 1 →
+      DS5.Success.V8.ReturnExponent 2 γ ρ →
+        SHEClosed.Joint.scaling 2 γ + ρ < 1 →
+          0 < c →
+            c ≤ C →
+              2 < q →
+                SHEClosed.Joint.scaling 2 γ + 1 / 2 < H →
+                  (∀ (ξ : ℝ),
+                      0 < ξ →
+                        ∃ L,
+                          ∃ (_ : MeasureTheory.IsProbabilityMeasure L),
+                            ∃ f,
+                              DS5.Success.V8.ordinaryWhite γ ξ Set.univ L f ∧ Unified.Local16.Strong.WhiteRestart L f) ∧
+                    DS5.Success.V8.ConditionalBounds (DS5.Success.V8.ordinaryWhite γ) 2 γ c C H q
+'DS5.Success.V8.white_success28' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DS5.Success.V8.marked_success28 : ∀ {γ ρ c C H q : ℝ} (a : ↑Unified.Stable.Index),
+  1 / ↑a ≤ γ →
+    γ < 1 →
+      DS5.Success.V8.ReturnExponent (↑a) γ ρ →
+        SHEClosed.Joint.scaling (↑a) γ + ρ < 1 →
+          0 < c →
+            c ≤ C →
+              2 < q →
+                SHEClosed.Joint.scaling (↑a) γ + 1 / 2 < H →
+                  (∀ (ξ : ℝ) (U : Set ℝ),
+                      0 < ξ →
+                        U.OrdConnected →
+                          Bornology.IsBounded U →
+                            ∃ L,
+                              ∃ (_ : MeasureTheory.IsProbabilityMeasure L),
+                                ∃ f,
+                                  DS5.Success.V8.ordinaryMarked a γ ξ U L f ∧
+                                    Unified.Local16.Strong.MarkedRestart a L f) ∧
+                    DS5.Success.V8.ConditionalBounds (DS5.Success.V8.ordinaryMarked a γ) (↑a) γ c C H q
+'DS5.Success.V8.marked_success28' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DS5.RealRows.Front.Actual.detection : ∀ {γ τ : ℝ} (i : Option ↑Unified.Stable.Index),
+  1 / Unified.Local17.Physical.orderedAlpha i ≤ γ ∧ γ < 1 →
+    Unified.ManyLog.Return (Unified.Local17.Physical.orderedAlpha i) γ τ →
+      Unified.Local17.Physical.powerIndex (Unified.Local17.Physical.orderedAlpha i) γ + τ < 1 → DS5.RealRows.Goal γ i
+'DS5.RealRows.Front.Actual.detection' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DS5.RealRows.Front.Actual.detection_original : ∀ {γ τ : ℝ} (i : Option ↑Unified.Stable.Index),
+  1 / Unified.Local17.Physical.orderedAlpha i ≤ γ ∧ γ < 1 →
+    SHEUnified.BoundaryFive.SomeReturn (Unified.Local17.Physical.orderedAlpha i) γ τ →
+      Unified.Local17.Physical.powerIndex (Unified.Local17.Physical.orderedAlpha i) γ + τ < 1 → DS5.RealRows.Goal γ i
+'DS5.RealRows.Front.Actual.detection_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DS5.RealRows.Front.Actual.white_original : ∀ {γ τ : ℝ},
+  1 / 2 ≤ γ ∧ γ < 1 →
+    SHEUnified.BoundaryFive.SomeReturn 2 γ τ →
+      Unified.Local17.Physical.powerIndex 2 γ + τ < 1 →
+        ∀ (μ : Unified.Local16.Strong.State),
+          μ ≠ 0 →
+            ∃ S W Y x,
+              Unified.Gaussian.Solution W γ μ Y x ∧
+                0 <
+                  ∫ (z : S.Ω),
+                    ProbabilityTheory.condVar (Unified.Couple.whiteInput W) (fun ω => Real.arctan ↑(Y 2 ω).mass) S.P
+                      z ∂S.P
+'DS5.RealRows.Front.Actual.white_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DS5.RealRows.Front.Actual.marked_original : ∀ {γ τ : ℝ} (j : ↑Unified.Stable.Index),
+  1 / ↑j ≤ γ ∧ γ < 1 →
+    SHEUnified.BoundaryFive.SomeReturn (↑j) γ τ →
+      Unified.Local17.Physical.powerIndex (↑j) γ + τ < 1 →
+        ∀ (μ : Unified.Local16.Strong.State),
+          μ ≠ 0 →
+            ∃ S W Y x,
+              Unified.Stable.LocalSolution W γ μ Y x ∧
+                0 <
+                  ∫ (z : S.Ω),
+                    ProbabilityTheory.condVar (Unified.Couple.augment S.P (DS5.Detection.allCounts W))
+                      (fun ω => Real.arctan ↑(Y 2 ω).mass) S.P z ∂S.P
+'DS5.RealRows.Front.Actual.marked_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+SHEUnified.OriginalSeparation.physical_detection_original : SHEUnified.OriginalSeparation.PhysicalDetectionR29
+'SHEUnified.OriginalSeparation.physical_detection_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+SHEUnified.OriginalSeparation.detection_v8_original : SHEUnified.OriginalSeparation.DetectionV8
+'SHEUnified.OriginalSeparation.detection_v8_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+SHEUnified.OriginalSeparation.separation_original : SHEUnified.OriginalSeparation.SeparationV8
+'SHEUnified.OriginalSeparation.separation_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+SHEUnified.OriginalSeparation.unified_original : SHEUnified.OriginalSeparation.UnifiedV8
+'SHEUnified.OriginalSeparation.unified_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+SHEUnified.OriginalSeparation.original_paper : SHEUnified.L40.PaperTheorem
+'SHEUnified.OriginalSeparation.original_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+SHEUnified.OriginalSeparation.theorem_1_2 : ∀ (α γ : ℝ) (ha : 1 < α),
+  α ≤ 2 →
+    1 / α ≤ γ →
+      γ < 1 →
+        ∃ D,
+          0 < D ∧
+            D < 1 ∧
+              ∀ (μ : MeasureTheory.FiniteMeasure ℝ),
+                μ ≠ 0 →
+                  if h : α < 2 then
+                    have a := ⟨α, ⋯⟩;
+                    (∃ S m P,
+                        ∃ (x : MeasureTheory.IsProbabilityMeasure P),
+                          ∃ F,
+                            ∃ (_ : F.IsRightContinuous) (_ : F.IsComplete P),
+                              ∃ N X u, Unified.Stable.LocalWeakSolution N γ μ X u) ∧
+                      (∀ {S : Type u_1} [m : MeasurableSpace S] {P : MeasureTheory.Measure S}
+                          [inst : MeasureTheory.IsProbabilityMeasure P] {F : MeasureTheory.Filtration NNReal m}
+                          [F.IsRightContinuous] [F.IsComplete P] (N : Unified.Stable.MarkedPRM a P F)
+                          {X : Unified.Paths.Process S} {u : Unified.Paths.Field S},
+                          Unified.Stable.LocalWeakSolution N γ μ X u →
+                            ∀ (t : NNReal),
+                              0 < t →
+                                ∀ᵐ (ω : S) ∂P,
+                                  (∃ f, Continuous f ∧ ↑(X t ω) = Unified.Paths.densityMeasure f) ∧
+                                    ∀ (f : ℝ → NNReal),
+                                      Continuous f ∧ ↑(X t ω) = Unified.Paths.densityMeasure f →
+                                        have Γ := frontier {x | ↑(f x) = 0};
+                                        ∀ (I : Set ℝ),
+                                          IsOpen I →
+                                            I.OrdConnected → (Γ ∩ I).Nonempty → dimH (Γ ∩ I) = ENNReal.ofReal D) ∧
+                        ((∀ {S : Type u_1} [m : MeasurableSpace S] {P : MeasureTheory.Measure S}
+                            [inst : MeasureTheory.IsProbabilityMeasure P] {F : MeasureTheory.Filtration NNReal m}
+                            [F.IsRightContinuous] [F.IsComplete P] (N : Unified.Stable.MarkedPRM a P F)
+                            {X Y : Unified.Paths.Process S} {u v : Unified.Paths.Field S},
+                            Unified.Stable.LocalWeakSolution N γ μ X u →
+                              Unified.Stable.LocalWeakSolution N γ μ Y v →
+                                ∀ᵐ (ω : S) ∂P, ∀ (t : NNReal), X t ω = Y t ω) ↔
+                          D ≤ (3 - α) / (α * (1 - γ)) - 1)
+                  else
+                    (∃ S m P,
+                        ∃ (x : MeasureTheory.IsProbabilityMeasure P),
+                          ∃ F,
+                            ∃ (x_1 : F.IsRightContinuous) (x_2 : F.IsComplete P),
+                              ∃ W X u, Unified.Gaussian.WeakSolution W γ μ X u) ∧
+                      (∀ {S : Type u_1} [m : MeasurableSpace S] {P : MeasureTheory.Measure S}
+                          [inst : MeasureTheory.IsProbabilityMeasure P] {F : MeasureTheory.Filtration NNReal m}
+                          [inst_1 : F.IsRightContinuous] [inst_2 : F.IsComplete P] (W : SheTheorem.WhiteNoise P F)
+                          {X : Unified.Paths.Process S} {u : Unified.Paths.Field S},
+                          Unified.Gaussian.WeakSolution W γ μ X u →
+                            ∀ (t : NNReal),
+                              0 < t →
+                                ∀ᵐ (ω : S) ∂P,
+                                  (∃ f, Continuous f ∧ ↑(X t ω) = Unified.Paths.densityMeasure f) ∧
+                                    ∀ (f : ℝ → NNReal),
+                                      Continuous f ∧ ↑(X t ω) = Unified.Paths.densityMeasure f →
+                                        have Γ := frontier {x | ↑(f x) = 0};
+                                        ∀ (I : Set ℝ),
+                                          IsOpen I →
+                                            I.OrdConnected → (Γ ∩ I).Nonempty → dimH (Γ ∩ I) = ENNReal.ofReal D) ∧
+                        ((∀ {S : Type u_1} [m : MeasurableSpace S] {P : MeasureTheory.Measure S}
+                            [inst : MeasureTheory.IsProbabilityMeasure P] {F : MeasureTheory.Filtration NNReal m}
+                            [inst_1 : F.IsRightContinuous] [inst_2 : F.IsComplete P] (W : SheTheorem.WhiteNoise P F)
+                            {X Y : Unified.Paths.Process S} {u v : Unified.Paths.Field S},
+                            Unified.Gaussian.WeakSolution W γ μ X u →
+                              Unified.Gaussian.WeakSolution W γ μ Y v → ∀ᵐ (ω : S) ∂P, ∀ (t : NNReal), X t ω = Y t ω) ↔
+                          D ≤ (3 - α) / (α * (1 - γ)) - 1)
+'SHEUnified.OriginalSeparation.theorem_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+def SHEUnified.OriginalSeparation.UnifiedV8.{w} : Prop :=
+∀ (α γ : ℝ) (ha : 1 < α),
+  α ≤ 2 →
+    1 / α ≤ γ →
+      γ < 1 →
+        ∃ D,
+          0 < D ∧
+            D < 1 ∧
+              ∀ (μ : MeasureTheory.FiniteMeasure ℝ),
+                μ ≠ 0 →
+                  if h : α < 2 then
+                    have a := ⟨α, ⋯⟩;
+                    (∃ S m P,
+                        ∃ (x : MeasureTheory.IsProbabilityMeasure P),
+                          ∃ F,
+                            ∃ (_ : F.IsRightContinuous) (_ : F.IsComplete P),
+                              ∃ N X u, Unified.Stable.LocalWeakSolution N γ μ X u) ∧
+                      (∀ {S : Type w} [m : MeasurableSpace S] {P : MeasureTheory.Measure S}
+                          [inst : MeasureTheory.IsProbabilityMeasure P] {F : MeasureTheory.Filtration NNReal m}
+                          [F.IsRightContinuous] [F.IsComplete P] (N : Unified.Stable.MarkedPRM a P F)
+                          {X : Unified.Paths.Process S} {u : Unified.Paths.Field S},
+                          Unified.Stable.LocalWeakSolution N γ μ X u →
+                            ∀ (t : NNReal),
+                              0 < t →
+                                ∀ᵐ (ω : S) ∂P,
+                                  (∃ f, Continuous f ∧ ↑(X t ω) = Unified.Paths.densityMeasure f) ∧
+                                    ∀ (f : ℝ → NNReal),
+                                      Continuous f ∧ ↑(X t ω) = Unified.Paths.densityMeasure f →
+                                        have Γ := frontier {x | ↑(f x) = 0};
+                                        ∀ (I : Set ℝ),
+                                          IsOpen I →
+                                            I.OrdConnected → (Γ ∩ I).Nonempty → dimH (Γ ∩ I) = ENNReal.ofReal D) ∧
+                        ((∀ {S : Type w} [m : MeasurableSpace S] {P : MeasureTheory.Measure S}
+                            [inst : MeasureTheory.IsProbabilityMeasure P] {F : MeasureTheory.Filtration NNReal m}
+                            [F.IsRightContinuous] [F.IsComplete P] (N : Unified.Stable.MarkedPRM a P F)
+                            {X Y : Unified.Paths.Process S} {u v : Unified.Paths.Field S},
+                            Unified.Stable.LocalWeakSolution N γ μ X u →
+                              Unified.Stable.LocalWeakSolution N γ μ Y v →
+                                ∀ᵐ (ω : S) ∂P, ∀ (t : NNReal), X t ω = Y t ω) ↔
+                          D ≤ (3 - α) / (α * (1 - γ)) - 1)
+                  else
+                    (∃ S m P,
+                        ∃ (x : MeasureTheory.IsProbabilityMeasure P),
+                          ∃ F,
+                            ∃ (x_1 : F.IsRightContinuous) (x_2 : F.IsComplete P),
+                              ∃ W X u, Unified.Gaussian.WeakSolution W γ μ X u) ∧
+                      (∀ {S : Type w} [m : MeasurableSpace S] {P : MeasureTheory.Measure S}
+                          [inst : MeasureTheory.IsProbabilityMeasure P] {F : MeasureTheory.Filtration NNReal m}
+                          [inst_1 : F.IsRightContinuous] [inst_2 : F.IsComplete P] (W : SheTheorem.WhiteNoise P F)
+                          {X : Unified.Paths.Process S} {u : Unified.Paths.Field S},
+                          Unified.Gaussian.WeakSolution W γ μ X u →
+                            ∀ (t : NNReal),
+                              0 < t →
+                                ∀ᵐ (ω : S) ∂P,
+                                  (∃ f, Continuous f ∧ ↑(X t ω) = Unified.Paths.densityMeasure f) ∧
+                                    ∀ (f : ℝ → NNReal),
+                                      Continuous f ∧ ↑(X t ω) = Unified.Paths.densityMeasure f →
+                                        have Γ := frontier {x | ↑(f x) = 0};
+                                        ∀ (I : Set ℝ),
+                                          IsOpen I →
+                                            I.OrdConnected → (Γ ∩ I).Nonempty → dimH (Γ ∩ I) = ENNReal.ofReal D) ∧
+                        ((∀ {S : Type w} [m : MeasurableSpace S] {P : MeasureTheory.Measure S}
+                            [inst : MeasureTheory.IsProbabilityMeasure P] {F : MeasureTheory.Filtration NNReal m}
+                            [inst_1 : F.IsRightContinuous] [inst_2 : F.IsComplete P] (W : SheTheorem.WhiteNoise P F)
+                            {X Y : Unified.Paths.Process S} {u v : Unified.Paths.Field S},
+                            Unified.Gaussian.WeakSolution W γ μ X u →
+                              Unified.Gaussian.WeakSolution W γ μ Y v → ∀ᵐ (ω : S) ∂P, ∀ (t : NNReal), X t ω = Y t ω) ↔
+                          D ≤ (3 - α) / (α * (1 - γ)) - 1)
+def SHEUnified.OriginalSeparation.SeparationV8.{w, v} : Prop :=
+∀ (α γ : ℝ),
+  1 < α →
+    α ≤ 2 →
+      1 / α ≤ γ →
+        γ < 1 →
+          ∀ ρ ∈ Set.Ioo 0 (1 / 2),
+            SHEUnified.BoundaryFive.SomeReturn α γ ρ →
+              SHEUnified.BoundaryFive.BoundaryExponent α γ ρ →
+                (3 - α) / (2 * (α - α * γ)) + ρ < 1 →
+                  ∀ (μ : MeasureTheory.FiniteMeasure ℝ), μ ≠ 0 → SHEUnified.OriginalSeparation.AtTwo α γ μ
+def SHEUnified.OriginalSeparation.DetectionV8.{w, d} : Prop :=
+∀ (α γ : ℝ),
+  1 < α →
+    α ≤ 2 →
+      1 / α ≤ γ →
+        γ < 1 →
+          ∀ (ρ : ℝ),
+            SHEUnified.BoundaryFive.SomeReturn α γ ρ →
+              SHEUnified.BoundaryFive.BoundaryExponent α γ ρ →
+                (3 - α) / (2 * (α - α * γ)) + ρ < 1 →
+                  ∀ (μ : MeasureTheory.FiniteMeasure ℝ), μ ≠ 0 → SHEUnified.OriginalSeparation.AdmissibleDetected α γ μ
+theorem L18Link19.Delivery.historical_full : L18Link19.Delivery.Full :=
+⋯
+theorem L18Link19.Delivery.original_dual : L29Shape.DualStatement :=
+⋯

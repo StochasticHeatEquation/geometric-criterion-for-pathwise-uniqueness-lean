@@ -1,0 +1,159 @@
+{
+  "audited_unique_declarations": 568724,
+  "axiom_logSHA256": "defeecfc42ed9a63cd7608ec1c0f1609abc51f770fa7e97f9ad7d31e75dc591c",
+  "axiom_results": {
+    "DS5.RealRows.Front.Actual.detection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DS5.RealRows.Front.Actual.detection_original": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DS5.RealRows.Front.Actual.marked_original": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DS5.RealRows.Front.Actual.white_original": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DS5.Success.V8.estimate28": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DS5.Success.V8.marked_success28": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DS5.Success.V8.white_success28": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L18Link19.Delivery.historical_full": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L18Link19.Delivery.historical_local": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L18Link19.Delivery.historical_matrix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L18Link19.Delivery.original_dual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L18Link19.Delivery.original_shape": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L18Link19.Delivery.panels_on_projected_record": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SHEUnified.DC30.Growth20.on_witness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SHEUnified.DC30.Growth20.ordered_growth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SHEUnified.DC30.Growth20.original": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SHEUnified.DC30.Growth20.original_weak": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SHEUnified.OriginalSeparation.detection_v8_original": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SHEUnified.OriginalSeparation.original_paper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SHEUnified.OriginalSeparation.physical_detection_original": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SHEUnified.OriginalSeparation.separation_original": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SHEUnified.OriginalSeparation.theorem_1_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SHEUnified.OriginalSeparation.unified_original": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Unified.QuantZoom.Historical.at_witness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Unified.QuantZoom.Historical.fixed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Unified.QuantZoom.Historical.paper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Unified.QuantZoom.Historical.quantitative_return_original": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "cold_run_identitySHA256": "2f899a75768d293191ceaa3ec42104ce487a3d57221fcb5da3a35f4b7fdb11f2",
+  "dependency_manifestSHA256": "8592a9f031cbf9adc1cc24ede4d2cf28f3d92be3af14fb9ea9816c938d257313",
+  "full_audit_logSHA256": "1e886314f233cc518519c38455300430248b50e7bf4c9d6d783f8121d042940f",
+  "kernel_logSHA256": "17520dd4931c4e4f5f0e16b75b04408e7a8e8874b5a31388bc7c5e0caef7bec2",
+  "kernel_replay_modules": 12,
+  "leanSHA256": "d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490",
+  "max_child_rss_kib": 88690804,
+  "origin_frozen_commit": "018e57cc784c471c29e8b07936ead99458107ad9",
+  "project_object_manifestSHA256": "63d0a8f02d853cdb289f248224119d09d700d44068349fabbcc94bdb74c04488",
+  "proof_modules": 17462,
+  "rootObjectSHA256": "1e5182cec732c1feb29340efb0dd3844d1c6ca38a83763c673708b6ff98590a6",
+  "seconds": {
+    "audits": 256.484370470047,
+    "dependency": 83.42896699905396,
+    "project": 15440.256048440933
+  },
+  "source_lock_SHA256": "1388ef68804bdc1a3fd84d2e4770c26603f00e007336944049af145bde297b73",
+  "status": "PASS"
+}

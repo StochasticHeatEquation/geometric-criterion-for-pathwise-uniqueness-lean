@@ -1,0 +1,56 @@
+name: Cold-build evidence verification
+run-name: Verify resumed cold-build evidence
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: she-cold-evidence
+  cancel-in-progress: false
+jobs:
+  verify:
+    name: Verify full cold-build evidence
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout release candidate and frozen parent
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Check original GitHub run identity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, urllib.request
+          r = urllib.request.Request(
+              os.environ["GITHUB_API_URL"] + "/repos/" + os.environ["GITHUB_REPOSITORY"] + "/actions/runs/52994549821",
+              headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"], "Accept": "application/vnd.github+json"})
+          with urllib.request.urlopen(r, timeout=30) as response:
+              j=json.load(response)
+          if not (j["id"]==52994549821 and j["head_sha"]=="baadfe8c26ece14e67076276a9dbfc3574166aa7" and j["conclusion"]=="cancelled"):
+              raise RuntimeError("Original GitHub run identity mismatch")
+          print("Original GitHub run identity verified: cancelled, not passed")
+          PY
+      - name: Verify all frozen source files, resumed receipts and audits
+        run: |
+          set -euo pipefail
+          python3 proof/verification/verify-resumed-evidence.py . proof/verification/evidence/cold-resumed-20270101 --mode resumed | tee verified-evidence-summary.txt
+          grep -Fx "EVIDENCE_CHECK_PASS resumed 17462 27 568724 12 1e5182cec732c1feb29340efb0dd3844d1c6ca38a83763c673708b6ff98590a6" verified-evidence-summary.txt
+          {
+            echo '## Full cold-build evidence verification passed'
+            echo 'Frozen proof commit: baadfe8c26ece14e67076276a9dbfc3574166aa7'
+            echo 'Original GitHub run 52994549821 was cancelled; Slurm continuation 7359312 completed the same clean-input build.'
+            echo 'This workflow checks recorded build evidence; it does not recompile Lean.'
+            cat verified-evidence-summary.txt
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Retain summary of verified evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: verified-resumed-cold-build-evidence
+          path: verified-evidence-summary.txt
+          if-no-files-found: error
+          retention-days: 30
