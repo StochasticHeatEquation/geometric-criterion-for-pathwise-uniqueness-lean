@@ -1,4 +1,4 @@
-name: Cold-build evidence verification
+name: Lean build evidence verification
 run-name: Verify resumed cold-build evidence
 on:
   workflow_dispatch:
@@ -14,10 +14,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - name: Checkout release candidate and frozen parent
+      - name: Checkout release candidate and frozen ancestor
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          fetch-depth: 2
+          fetch-depth: 3
           persist-credentials: false
       - name: Check original GitHub run identity
         env:

@@ -1,6 +1,6 @@
 # A geometric criterion for pathwise uniqueness in the nonnegative stochastic heat equation
 
-[![Cold-build evidence verification](https://github.com/StochasticHeatEquation/geometric-criterion-for-pathwise-uniqueness-lean/actions/workflows/cold-build-evidence-verification.yml/badge.svg?branch=main&event=workflow_dispatch)](https://github.com/StochasticHeatEquation/geometric-criterion-for-pathwise-uniqueness-lean/actions/workflows/cold-build-evidence-verification.yml)
+[![Lean build evidence verification](https://github.com/StochasticHeatEquation/geometric-criterion-for-pathwise-uniqueness-lean/actions/workflows/cold-build-evidence-verification.yml/badge.svg?branch=main&event=workflow_dispatch)](https://github.com/StochasticHeatEquation/geometric-criterion-for-pathwise-uniqueness-lean/actions/workflows/cold-build-evidence-verification.yml)
 
 **Evidence audit:** this workflow checks archived cold-build records; it does not recompile Lean.
 
