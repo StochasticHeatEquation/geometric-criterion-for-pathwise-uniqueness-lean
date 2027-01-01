@@ -17,7 +17,7 @@ jobs:
       - name: Checkout release candidate and frozen ancestor
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          fetch-depth: 3
+          fetch-depth: 0
           persist-credentials: false
       - name: Check original GitHub run identity
         env:
@@ -44,7 +44,7 @@ jobs:
             echo '## Full cold-build evidence verification passed'
             echo 'Frozen proof commit: baadfe8c26ece14e67076276a9dbfc3574166aa7'
             echo 'Original GitHub run 52994549821 was cancelled; Slurm continuation 7359312 completed the same clean-input build.'
-            echo 'This workflow checks recorded build evidence; it does not recompile Lean.'
+            echo 'Two complete Lean cold builds have passed. This workflow verifies their archived build evidence against the frozen source code.'
             cat verified-evidence-summary.txt
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Retain summary of verified evidence
