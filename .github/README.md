@@ -1,6 +1,7 @@
 # A geometric criterion for pathwise uniqueness in the nonnegative stochastic heat equation
 
 [![Lean build evidence verification](https://github.com/StochasticHeatEquation/geometric-criterion-for-pathwise-uniqueness-lean/actions/workflows/cold-build-evidence-verification.yml/badge.svg?branch=main&event=workflow_dispatch)](https://github.com/StochasticHeatEquation/geometric-criterion-for-pathwise-uniqueness-lean/actions/workflows/cold-build-evidence-verification.yml)
+[![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25837900.svg)](https://doi.org/10.5281/zenodo.25837900)
 
 **Lean verification:** Two successful cold builds, with evidence verified against the frozen source code.
 
